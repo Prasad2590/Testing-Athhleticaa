@@ -1,0 +1,59 @@
+﻿<script>
+    (function () {
+        var roots = document.querySelectorAll('.ct');
+        if (roots.length && 'IntersectionObserver' in window) {
+            roots.forEach(function (r) { r.classList.add('js-ready'); });
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (e.isIntersecting) {
+                        e.target.classList.add('in');
+                        io.unobserve(e.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+            document.querySelectorAll('.ct .reveal').forEach(function (el) { io.observe(el); });
+        }
+
+        var hvData = {
+            amb1: { title: "Ambulance 01 â€” Live GPS", sub: "Tracked on active route â€¢ Centralised dashboard view", pill: "On Route", cx: 75, cy: 145, color: "#22c55e" },
+            amb2: { title: "Ambulance 02 â€” Geofence Alert", sub: "Hospital boundary entry/exit monitoring", pill: "At Facility", cx: 170, cy: 140, color: "#f4831f" },
+            pat1: { title: "Patient van 01 â€” Scheduled Transfer", sub: "Route & trip history active", pill: "In Transit", cx: 245, cy: 110, color: "#22c55e" },
+            stf1: { title: "Staff car 01 â€” Staff Shuttle", sub: "Daily operational movement tracking", pill: "Active", cx: 112, cy: 70, color: "#F4D52C" }
+        };
+
+        document.querySelectorAll('.ct .v-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var id = btn.getAttribute('data-hv');
+                document.querySelectorAll('.ct .v-btn').forEach(function (b) { b.classList.remove('active'); });
+                btn.classList.add('active');
+                var d = hvData[id];
+                document.getElementById('hv-title').textContent = d.title;
+                document.getElementById('hv-sub').textContent = d.sub;
+                document.getElementById('hv-pill').textContent = d.pill;
+                var ring = document.getElementById('hv-ring');
+                ring.setAttribute('cx', d.cx);
+                ring.setAttribute('cy', d.cy);
+                ring.setAttribute('stroke', d.color);
+            });
+        });
+
+        var state = { size: "1â€“10 vehicles", type: "Ambulances", feat: "Live location tracking" };
+        function updateBrief() {
+            document.getElementById('hb-out').textContent = state.size + " Â· " + state.type + " Â· " + state.feat;
+        }
+
+        function bindGroup(sel, key) {
+            document.querySelectorAll(sel + ' .q-pill').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    document.querySelectorAll(sel + ' .q-pill').forEach(function (b) { b.classList.remove('active'); });
+                    btn.classList.add('active');
+                    state[key] = btn.getAttribute('data-val');
+                    updateBrief();
+                });
+            });
+        }
+        bindGroup('#hb-size', 'size');
+        bindGroup('#hb-type', 'type');
+        bindGroup('#hb-feat', 'feat');
+    })();
+</script>

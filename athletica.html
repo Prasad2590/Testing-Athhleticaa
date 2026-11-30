@@ -1,0 +1,486 @@
+<!-- PRODUCT FEEDBACK SECTION: paste into your product page (custom HTML block) -->
+<section class="pf" id="pf-reviews">
+    <style>
+        
+        .pf {
+            --pf-primary: #1f6feb;
+            --pf-dark: #111827;
+            --pf-text: #374151;
+            --pf-muted: #6b7280;
+            --pf-line: #e5e7eb;
+            --pf-bg: #f9fafb;
+            --pf-star: #f59e0b;
+            --pf-ok: #16a34a;
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+            color: var(--pf-text);
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 16px;
+            box-sizing: border-box
+        }
+
+        .pf * {
+            box-sizing: border-box
+        }
+
+        .pf h2 {
+            font-size: 26px;
+            color: var(--pf-dark);
+            margin: 0 0 4px
+        }
+
+        .pf .pf-sub {
+            color: var(--pf-muted);
+            margin: 0 0 24px;
+            font-size: 15px
+        }
+
+        .pf-stars {
+            color: var(--pf-star);
+            letter-spacing: 2px;
+            white-space: nowrap
+        }
+
+        .pf-stars i {
+            color: #d1d5db;
+            font-style: normal
+        }
+
+        .pf-summary {
+            display: grid;
+            grid-template-columns: 220px 1fr auto;
+            gap: 32px;
+            align-items: center;
+            background: var(--pf-bg);
+            border: 1px solid var(--pf-line);
+            border-radius: 14px;
+            padding: 24px 28px
+        }
+
+        .pf-score {
+            text-align: center
+        }
+
+        .pf-score b {
+            display: block;
+            font-size: 52px;
+            line-height: 1;
+            color: var(--pf-dark)
+        }
+
+        .pf-score .pf-stars {
+            font-size: 20px;
+            display: block;
+            margin: 8px 0 4px
+        }
+
+        .pf-score small {
+            color: var(--pf-muted)
+        }
+
+        .pf-bars .row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            margin: 6px 0
+        }
+
+        .pf-bars .row span:first-child {
+            width: 38px;
+            color: var(--pf-dark)
+        }
+
+        .pf-bars .track {
+            flex: 1;
+            height: 8px;
+            background: var(--pf-line);
+            border-radius: 99px;
+            overflow: hidden
+        }
+
+        .pf-bars .fill {
+            display: block;
+            height: 100%;
+            background: var(--pf-star);
+            border-radius: 99px
+        }
+
+        .pf-bars .row span:last-child {
+            width: 34px;
+            text-align: right;
+            color: var(--pf-muted)
+        }
+
+        .pf-btn {
+            background: var(--pf-primary);
+            color: #fff;
+            border: 0;
+            border-radius: 10px;
+            padding: 13px 24px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .2s
+        }
+
+        .pf-btn:hover {
+            background: #1558c0;
+            transform: translateY(-1px)
+        }
+
+        .pf-btn.ghost {
+            background: #fff;
+            color: var(--pf-primary);
+            border: 1px solid var(--pf-primary)
+        }
+
+        .pf-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 28px 0 8px
+        }
+
+        .pf-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px
+        }
+
+        .pf-chip {
+            border: 1px solid var(--pf-line);
+            background: #fff;
+            border-radius: 99px;
+            padding: 7px 16px;
+            font-size: 14px;
+            cursor: pointer;
+            color: var(--pf-text)
+        }
+
+        .pf-chip.on {
+            background: var(--pf-dark);
+            color: #fff;
+            border-color: var(--pf-dark)
+        }
+
+        .pf-toolbar select {
+            border: 1px solid var(--pf-line);
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 14px;
+            background: #fff;
+            color: var(--pf-text)
+        }
+
+        .pf-card {
+            padding: 24px 0;
+            border-bottom: 1px solid var(--pf-line)
+        }
+
+        .pf-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px
+        }
+
+        .pf-av {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #dbeafe;
+            color: var(--pf-primary);
+            display: grid;
+            place-items: center;
+            font-weight: 700
+        }
+
+        .pf-name {
+            font-weight: 600;
+            color: var(--pf-dark)
+        }
+
+        .pf-ver {
+            font-size: 12px;
+            color: var(--pf-ok);
+            font-weight: 600;
+            margin-left: 8px
+        }
+
+        .pf-date {
+            margin-left: auto;
+            font-size: 13px;
+            color: var(--pf-muted)
+        }
+
+        .pf-card h4 {
+            margin: 6px 0;
+            font-size: 16px;
+            color: var(--pf-dark)
+        }
+
+        .pf-card p {
+            margin: 0 0 12px;
+            line-height: 1.65;
+            font-size: 15px
+        }
+
+        .pf-foot {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            font-size: 13px;
+            color: var(--pf-muted)
+        }
+
+        .pf-foot button {
+            border: 1px solid var(--pf-line);
+            background: #fff;
+            border-radius: 8px;
+            padding: 5px 12px;
+            cursor: pointer;
+            font-size: 13px
+        }
+
+        .pf-foot button.on {
+            border-color: var(--pf-primary);
+            color: var(--pf-primary)
+        }
+
+        .pf-more {
+            text-align: center;
+            margin-top: 24px
+        }
+
+        .pf-formwrap {
+            display: none;
+            margin-top: 32px;
+            border: 1px solid var(--pf-line);
+            border-radius: 14px;
+            padding: 28px;
+            background: #fff;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .05)
+        }
+
+        .pf-formwrap.open {
+            display: block
+        }
+
+        .pf-formwrap h3 {
+            margin: 0 0 18px;
+            font-size: 20px;
+            color: var(--pf-dark)
+        }
+
+        .pf-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px
+        }
+
+        .pf-field {
+            margin-bottom: 16px
+        }
+
+        .pf-field.full {
+            grid-column: 1/-1
+        }
+
+        .pf-field label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--pf-dark);
+            margin-bottom: 6px
+        }
+
+        .pf-field input,
+        .pf-field textarea {
+            width: 100%;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            padding: 11px 14px;
+            font: inherit;
+            font-size: 15px
+        }
+
+        .pf-field input:focus,
+        .pf-field textarea:focus {
+            outline: 2px solid #bfdbfe;
+            border-color: var(--pf-primary)
+        }
+
+        .pf-field textarea {
+            min-height: 120px;
+            resize: vertical
+        }
+
+        .pf-rate {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+            gap: 4px
+        }
+
+        .pf-rate input {
+            display: none
+        }
+
+        .pf-rate label {
+            font-size: 32px;
+            color: #d1d5db;
+            cursor: pointer;
+            margin: 0;
+            line-height: 1
+        }
+
+        .pf-rate input:checked~label,
+        .pf-rate label:hover,
+        .pf-rate label:hover~label {
+            color: var(--pf-star)
+        }
+
+        .pf-err {
+            color: #dc2626;
+            font-size: 13px;
+            margin-top: 4px;
+            display: none
+        }
+
+        .pf-ok {
+            display: none;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            color: #166534;
+            padding: 14px 16px;
+            border-radius: 10px;
+            margin-top: 16px
+        }
+
+        @media(max-width:820px) {
+            .pf-summary {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                text-align: center
+            }
+
+            .pf-grid {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+
+    <h2>Customer Reviews</h2>
+    <p class="pf-sub">Honest feedback from people who bought this product.</p>
+
+    <div class="pf-summary">
+        <div class="pf-score"><b>4.6</b><span class="pf-stars">★★★★★</span><small>Based on 128 reviews</small></div>
+        <div class="pf-bars">
+            <div class="row"><span>5 ★</span><span class="track"><span class="fill"
+                        style="width:72%"></span></span><span>92</span></div>
+            <div class="row"><span>4 ★</span><span class="track"><span class="fill"
+                        style="width:18%"></span></span><span>23</span></div>
+            <div class="row"><span>3 ★</span><span class="track"><span class="fill"
+                        style="width:6%"></span></span><span>8</span></div>
+            <div class="row"><span>2 ★</span><span class="track"><span class="fill"
+                        style="width:2%"></span></span><span>3</span></div>
+            <div class="row"><span>1 ★</span><span class="track"><span class="fill"
+                        style="width:1%"></span></span><span>2</span></div>
+        </div>
+        <button class="pf-btn" id="pf-open">Write a Review</button>
+    </div>
+
+    <div class="pf-formwrap" id="pf-form">
+        <h3>Share your experience</h3>
+        <form id="pf-f" novalidate>
+            <div class="pf-field"><label>Your rating *</label>
+                <div class="pf-rate">
+                    <input type="radio" name="r" id="s5" value="5"><label for="s5">★</label>
+                    <input type="radio" name="r" id="s4" value="4"><label for="s4">★</label>
+                    <input type="radio" name="r" id="s3" value="3"><label for="s3">★</label>
+                    <input type="radio" name="r" id="s2" value="2"><label for="s2">★</label>
+                    <input type="radio" name="r" id="s1" value="1"><label for="s1">★</label>
+                </div>
+                <div class="pf-err" data-e="r">Please select a rating.</div>
+            </div>
+            <div class="pf-grid">
+                <div class="pf-field"><label>Name *</label><input name="n" placeholder="Your name">
+                    <div class="pf-err" data-e="n">Please enter your name.</div>
+                </div>
+                <div class="pf-field"><label>Email *</label><input name="e" type="email" placeholder="you@example.com">
+                    <div class="pf-err" data-e="e">Enter a valid email.</div>
+                </div>
+                <div class="pf-field full"><label>Review title</label><input name="t"
+                        placeholder="Summarise your experience"></div>
+                <div class="pf-field full"><label>Your review *</label><textarea name="m"
+                        placeholder="What did you like or dislike? How did you use it?"></textarea>
+                    <div class="pf-err" data-e="m">Please write at least 15 characters.</div>
+                </div>
+                <div class="pf-field full"><label>Add photos (optional)</label><input type="file" accept="image/*"
+                        multiple></div>
+            </div>
+            <button class="pf-btn" type="submit">Submit Review</button>
+            <button class="pf-btn ghost" type="button" id="pf-cancel">Cancel</button>
+            <div class="pf-ok" id="pf-thanks">Thank you! Your review has been submitted and will appear after approval.
+            </div>
+        </form>
+    </div>
+
+    <div class="pf-toolbar">
+        <div class="pf-chips" id="pf-chips">
+            <button class="pf-chip on" data-f="0">All</button><button class="pf-chip" data-f="5">5 ★</button><button
+                class="pf-chip" data-f="4">4 ★</button><button class="pf-chip" data-f="3">3 ★ &amp; below</button>
+        </div>
+        <select id="pf-sort">
+            <option value="new">Most recent</option>
+            <option value="high">Highest rated</option>
+            <option value="low">Lowest rated</option>
+        </select>
+    </div>
+
+    <div id="pf-list"></div>
+    <div class="pf-more"><button class="pf-btn ghost" id="pf-more">Load more reviews</button></div>
+
+    <script>
+        (function () {
+            var R = [
+                { n: "Rahul S.", r: 5, d: "2026-11-20", t: "Excellent quality", m: "Exactly as described. Packaging was neat and delivery was quick. Works perfectly and feels premium. Highly recommended.", h: 14 },
+                { n: "Priya M.", r: 4, d: "2026-11-12", t: "Good value for money", m: "Very good product for the price. Only small issue was the delay in delivery, but the quality is great.", h: 8 },
+                { n: "Amit K.", r: 5, d: "2026-11-03", t: "Better than expected", m: "I was unsure at first, but after a week of use I am really impressed. Will order again.", h: 11 },
+                { n: "Sneha D.", r: 3, d: "2026-10-25", t: "Decent, could be better", m: "Product is okay and does the job. Finish could be improved, but support was helpful.", h: 3 },
+                { n: "Vikram P.", r: 5, d: "2026-10-18", t: "Worth every rupee", m: "Solid build and great performance. Customer service answered all my questions quickly.", h: 6 },
+                { n: "Neha J.", r: 4, d: "2026-10-09", t: "Happy with the purchase", m: "Looks great and works as promised. Would love more colour options.", h: 2 }];
+            var f = 0, s = "new", shown = 3, list = document.getElementById("pf-list");
+            function stars(n) { var o = ""; for (var i = 1; i <= 5; i++)o += i <= n ? "★" : "<i>★</i>"; return o }
+            function fmt(d) { return new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) }
+            function esc(x) { return x.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c] }) }
+            function render() {
+                var a = R.filter(function (x) { return f == 0 || (f == 3 ? x.r <= 3 : x.r == f) });
+                a.sort(function (x, y) { return s == "high" ? y.r - x.r : s == "low" ? x.r - y.r : new Date(y.d) - new Date(x.d) });
+                list.innerHTML = a.slice(0, shown).map(function (x) { return '<article class="pf-card"><div class="pf-head"><div class="pf-av">' + esc(x.n[0]) + '</div><div><span class="pf-name">' + esc(x.n) + '</span><span class="pf-ver">✔ Verified Buyer</span><br><span class="pf-stars">' + stars(x.r) + '</span></div><span class="pf-date">' + fmt(x.d) + '</span></div><h4>' + esc(x.t) + '</h4><p>' + esc(x.m) + '</p><div class="pf-foot">Was this helpful? <button data-h="1">👍 Yes (' + x.h + ')</button><button data-h="0">👎 No</button></div></article>' }).join("") || '<p style="padding:24px 0">No reviews for this filter yet.</p>';
+                document.getElementById("pf-more").style.display = a.length > shown ? "inline-block" : "none";
+            }
+            document.getElementById("pf-chips").onclick = function (e) { if (!e.target.dataset.f) return; f = +e.target.dataset.f; shown = 3;[].forEach.call(this.children, function (c) { c.classList.toggle("on", c === e.target) }); render() };
+            document.getElementById("pf-sort").onchange = function () { s = this.value; render() };
+            document.getElementById("pf-more").onclick = function () { shown += 3; render() };
+            list.onclick = function (e) { var b = e.target.closest("button"); if (b && b.dataset.h) { [].forEach.call(b.parentNode.querySelectorAll("button"), function (x) { x.classList.remove("on") }); b.classList.add("on") } };
+            var form = document.getElementById("pf-form");
+            document.getElementById("pf-open").onclick = function () { form.classList.add("open"); form.scrollIntoView({ behavior: "smooth", block: "center" }) };
+            document.getElementById("pf-cancel").onclick = function () { form.classList.remove("open") };
+            document.getElementById("pf-f").onsubmit = function (e) {
+                e.preventDefault(); var F = this, ok = true;
+                function chk(k, bad) { var el = F.querySelector('[data-e="' + k + '"]'); el.style.display = bad ? "block" : "none"; if (bad) ok = false }
+                chk("r", !F.querySelector('input[name=r]:checked'));
+                chk("n", !F.n.value.trim());
+                chk("e", !/^\S+@\S+\.\S+$/.test(F.e.value));
+                chk("m", F.m.value.trim().length < 15);
+                if (!ok) return;
+                /* TODO: send FormData(F) to your backend / API here */
+                document.getElementById("pf-thanks").style.display = "block"; F.reset();
+            };
+            render();
+        })();
+    </script>
+</section>

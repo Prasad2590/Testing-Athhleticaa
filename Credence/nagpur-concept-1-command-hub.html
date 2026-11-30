@@ -1,0 +1,462 @@
+<!--
+NAGPUR CONCEPT 1: Live Fleet Command Hub (Dark Telemetry + Pure CSS Tabs + Motion)
+SEO Metadata:
+Meta Title: GPS Tracking Solutions in Nagpur | Vehicle Tracking
+Meta Description: Find GPS tracking solutions in Nagpur for cars, bikes, school buses and commercial fleets. Explore GPS trackers and fleet monitoring features.
+URL Slug: /gps-tracking-solutions-in-nagpur/
+Canonical: https://credencetracker.com/gps-tracking-solutions-in-nagpur/
+Suggested Image Alt: GPS tracking solutions for vehicles and fleets in Nagpur
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GPS Tracking Solutions in Nagpur | Vehicle Tracking</title>
+<meta name="description" content="Find GPS tracking solutions in Nagpur for cars, bikes, school buses and commercial fleets. Explore GPS trackers and fleet monitoring features.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    body { margin: 0; background: #fff; }
+    .ctn {
+        --or: #ff6b15; --or2: #f4831f; --nv: #0f172a; --nv2: #162033;
+        --yl: #f4d52c; --bg: #fff7f1; --slate: #f8fafc; --tx: #475569; --ln: #e2e8f0;
+        font-family: 'Poppins', sans-serif; color: var(--tx); line-height: 1.7; font-size: 16px;
+    }
+    .ctn * { box-sizing: border-box; }
+    .ctn h1, .ctn h2, .ctn h3, .ctn h4 { color: var(--nv); line-height: 1.25; margin: 0 0 14px; font-weight: 600; }
+    .ctn h2 { font-size: clamp(26px, 3.4vw, 38px); }
+    .ctn h3 { font-size: 19px; }
+    .ctn p { margin: 0 0 14px; }
+    .ctn a { text-decoration: none; }
+    .ctn .w { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    .ctn section { padding: 80px 0; }
+    .ctn .lead { max-width: 760px; margin-bottom: 40px; }
+    .ctn .tc { text-align: center; }
+    .ctn .tc .lead { margin-left: auto; margin-right: auto; }
+
+    @keyframes ctnPulse {
+        0%, 100% { box-shadow: 0 0 0 0 rgba(34,197,94,.55); }
+        50% { box-shadow: 0 0 0 7px rgba(34,197,94,0); }
+    }
+    @keyframes ctnScan { 0% { transform: translateX(-100%); } 100% { transform: translateX(220%); } }
+    @keyframes ctnFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .ctn .eyebrow {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+        color: #ff9c63; background: rgba(255,107,21,.14); border: 1px solid rgba(255,107,21,.32);
+        padding: 5px 13px; border-radius: 999px; margin-bottom: 16px;
+    }
+    .ctn .eyebrow i { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; display: inline-block; animation: ctnPulse 2s infinite; }
+
+    .ctn .btn {
+        display: inline-block; padding: 14px 28px; border-radius: 10px; font-weight: 600;
+        font-size: 15px; transition: .2s; border: 2px solid var(--or);
+    }
+    .ctn .b1 { background: var(--or); color: #fff; }
+    .ctn .b1:hover { background: #e55a08; border-color: #e55a08; transform: translateY(-2px); }
+    .ctn .b2 { color: #fff; border-color: rgba(255,255,255,.45); }
+    .ctn .b2:hover { background: #fff; color: var(--nv); border-color: #fff; }
+
+    /* HERO */
+    .ctn .hero {
+        background-color: #091020;
+        background-image:
+            radial-gradient(circle at 80% 20%, rgba(255,107,21,.18), transparent 45%),
+            linear-gradient(rgba(148,163,184,.06) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(148,163,184,.06) 1px, transparent 1px);
+        background-size: 100% 100%, 36px 36px, 36px 36px;
+        color: #cbd5e1; padding: 88px 0;
+    }
+    .ctn .hero .w { display: grid; grid-template-columns: 1.08fr .92fr; gap: 48px; align-items: center; }
+    .ctn .hero h1 { color: #fff; font-size: clamp(30px, 4.3vw, 50px); font-weight: 700; }
+    .ctn .hero .sub { font-size: 18px; color: #fff; font-weight: 500; }
+    .ctn .acts { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 24px; }
+    .ctn .trust {
+        display: flex; flex-wrap: wrap; gap: 18px; margin-top: 26px; padding-top: 18px;
+        border-top: 1px solid rgba(148,163,184,.2); font-size: 13.5px; color: #94a3b8;
+    }
+    .ctn .trust b { color: #fff; }
+
+    .ctn .console {
+        background: #101b33; border: 1px solid #263552; border-radius: 18px;
+        overflow: hidden; box-shadow: 0 26px 65px rgba(0,0,0,.5);
+    }
+    .ctn .console-top {
+        display: flex; justify-content: space-between; align-items: center;
+        padding: 12px 18px; background: #0b1324; border-bottom: 1px solid #22304a; font-size: 12px; color: #cbd5e1;
+    }
+    .ctn .console-top b { display: inline-flex; align-items: center; gap: 7px; color: #fff; }
+    .ctn .console-top i { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; display: inline-block; animation: ctnPulse 2s infinite; }
+    .ctn .console-top .badge { background: rgba(255,107,21,.18); color: #ff9c63; padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px; }
+    .ctn .console-img img { width: 100%; height: 290px; object-fit: cover; display: block; }
+    .ctn .console-route { padding: 14px 18px; background: #0f172a; border-top: 1px solid #22304a; }
+    .ctn .route-labels { display: flex; justify-content: space-between; font-size: 12px; color: #94a3b8; margin-bottom: 7px; }
+    .ctn .route-labels b { color: #fff; }
+    .ctn .route-bar { height: 6px; background: #1e293b; border-radius: 999px; overflow: hidden; }
+    .ctn .route-fill { width: 72%; height: 100%; background: linear-gradient(90deg, var(--or), var(--yl)); position: relative; overflow: hidden; }
+    .ctn .route-fill:after {
+        content: ""; position: absolute; top: 0; left: 0; width: 45%; height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent);
+        animation: ctnScan 2.3s linear infinite;
+    }
+
+    /* TABS: VEHICLE CATEGORIES */
+    .ctn .alt { background: var(--slate); }
+    .ctn .warm { background: var(--bg); }
+    .ctn .tabs-wrap { position: relative; }
+    .ctn .tabs-wrap input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
+    .ctn .tab-nav { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 22px; }
+    .ctn .tab-nav label {
+        display: flex; flex-direction: column; gap: 8px; padding: 14px;
+        background: #fff; border: 1.5px solid var(--ln); border-radius: 12px;
+        cursor: pointer; font-weight: 600; font-size: 13.5px; color: var(--nv); transition: .2s;
+    }
+    .ctn .tab-nav label svg { width: 22px; height: 22px; stroke: var(--or); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .ctn #nt1:checked ~ .tab-nav label[for="nt1"],
+    .ctn #nt2:checked ~ .tab-nav label[for="nt2"],
+    .ctn #nt3:checked ~ .tab-nav label[for="nt3"],
+    .ctn #nt4:checked ~ .tab-nav label[for="nt4"],
+    .ctn #nt5:checked ~ .tab-nav label[for="nt5"] {
+        background: var(--nv); color: #fff; border-color: var(--nv); box-shadow: 0 10px 24px rgba(15,23,42,.15);
+    }
+    .ctn .tab-panel {
+        display: none; background: #fff; border: 1px solid var(--ln); border-radius: 16px;
+        padding: 32px; box-shadow: 0 12px 32px rgba(15,23,42,.05); animation: ctnFade .3s ease;
+    }
+    .ctn #nt1:checked ~ .tab-panels .np1,
+    .ctn #nt2:checked ~ .tab-panels .np2,
+    .ctn #nt3:checked ~ .tab-panels .np3,
+    .ctn #nt4:checked ~ .tab-panels .np4,
+    .ctn #nt5:checked ~ .tab-panels .np5 { display: grid; grid-template-columns: 1.15fr .85fr; gap: 30px; align-items: center; }
+    .ctn .tab-vis { background: var(--bg); border: 1px dashed rgba(255,107,21,.45); border-radius: 14px; padding: 24px; text-align: center; }
+    .ctn .tab-vis svg { width: 56px; height: 56px; stroke: var(--or); fill: none; stroke-width: 1.8; margin-bottom: 10px; }
+    .ctn .tab-vis b { display: block; color: var(--nv); font-size: 16px; }
+
+    /* PRODUCTS WITH IMAGES */
+    .ctn .prod-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .ctn .prod {
+        background: #fff; border: 1px solid var(--ln); border-radius: 16px; padding: 24px;
+        display: flex; flex-direction: column; transition: transform .25s, border-color .25s, box-shadow .25s;
+    }
+    .ctn .prod:hover { transform: translateY(-4px); border-color: var(--or); box-shadow: 0 16px 34px rgba(15,23,42,.07); }
+    .ctn .prod-img {
+        background: var(--slate); border: 1px solid var(--ln); border-radius: 12px;
+        height: 165px; display: flex; align-items: center; justify-content: center;
+        padding: 12px; margin-bottom: 16px; overflow: hidden;
+    }
+    .ctn .prod-img img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform .3s; }
+    .ctn .prod:hover .prod-img img { transform: scale(1.06); }
+    .ctn .prod-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--or); margin-bottom: 6px; display: block; }
+    .ctn ul.t { list-style: none; margin: 10px 0 0; padding: 0; }
+    .ctn ul.t li { position: relative; padding-left: 22px; margin-bottom: 6px; font-size: 14px; }
+    .ctn ul.t li:before { content: ""; position: absolute; left: 0; top: 8px; width: 10px; height: 5px; border-left: 2.5px solid var(--or); border-bottom: 2.5px solid var(--or); transform: rotate(-45deg); }
+
+    /* DARK PLATFORM FEATURES */
+    .ctn .dark { background: var(--nv); color: #cbd5e1; }
+    .ctn .dark h2, .ctn .dark h3 { color: #fff; }
+    .ctn .grid { display: grid; gap: 20px; }
+    .ctn .g3 { grid-template-columns: repeat(3, 1fr); }
+    .ctn .g2 { grid-template-columns: repeat(2, 1fr); }
+    .ctn .dark .card { background: var(--nv2); border: 1px solid #243249; border-top: 3px solid var(--or); border-radius: 14px; padding: 24px; }
+    .ctn .dark .card h3 { color: var(--yl); font-size: 17px; margin-bottom: 8px; }
+    .ctn .dark .card p { margin: 0; font-size: 14.5px; }
+
+    /* BENEFICIARIES & CHECKLIST */
+    .ctn .card { background: #fff; border: 1px solid var(--ln); border-radius: 14px; padding: 24px; }
+    .ctn .chk { border-left: 4px solid var(--or); }
+    .ctn .chk h3 { font-size: 17px; margin-bottom: 6px; }
+    .ctn .chk p { margin: 0; font-size: 14.5px; }
+
+    /* FAQ */
+    .ctn .faq { max-width: 880px; margin: 0 auto; }
+    .ctn details { background: #fff; border: 1px solid var(--ln); border-radius: 12px; margin-bottom: 12px; }
+    .ctn details[open] { border-color: var(--or); }
+    .ctn summary { cursor: pointer; padding: 18px 54px 18px 22px; font-weight: 600; color: var(--nv); list-style: none; position: relative; font-size: 16px; }
+    .ctn summary::-webkit-details-marker { display: none; }
+    .ctn summary:after { content: "+"; position: absolute; right: 22px; top: 50%; transform: translateY(-50%); font-size: 22px; color: var(--or); }
+    .ctn details[open] summary:after { content: "–"; }
+    .ctn details p { padding: 0 22px 20px; margin: 0; font-size: 15px; }
+
+    /* CTA */
+    .ctn .cta { background: linear-gradient(135deg, var(--or), var(--or2)); color: #fff; text-align: center; }
+    .ctn .cta h2 { color: #fff; }
+    .ctn .cta p { max-width: 700px; margin: 0 auto 26px; font-size: 17px; }
+    .ctn .cta .btn { margin: 0 6px 10px; }
+    .ctn .cta .b1 { background: var(--nv); border-color: var(--nv); }
+    .ctn .cta .b1:hover { background: #000; }
+
+    @media(max-width:991px) {
+        .ctn section { padding: 60px 0; }
+        .ctn .hero .w,
+        .ctn #nt1:checked ~ .tab-panels .np1,
+        .ctn #nt2:checked ~ .tab-panels .np2,
+        .ctn #nt3:checked ~ .tab-panels .np3,
+        .ctn #nt4:checked ~ .tab-panels .np4,
+        .ctn #nt5:checked ~ .tab-panels .np5 { grid-template-columns: 1fr; }
+        .ctn .prod-grid, .ctn .g3, .ctn .tab-nav { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media(max-width:600px) {
+        .ctn .prod-grid, .ctn .g3, .ctn .g2, .ctn .tab-nav { grid-template-columns: 1fr; }
+        .ctn .btn { width: 100%; text-align: center; }
+    }
+</style>
+</head>
+<body>
+<div class="ctn">
+    <!-- HERO -->
+    <section class="hero">
+        <div class="w">
+            <div>
+                <span class="eyebrow"><i></i> Nagpur, Maharashtra • Live Fleet Telemetry</span>
+                <h1>GPS Tracking Solutions in Nagpur</h1>
+                <p class="sub">Track Your Vehicles. Monitor Every Journey. Manage Your Fleet with Confidence.</p>
+                <p>Looking for reliable GPS tracking solutions in Nagpur? Whether you need to track a personal vehicle, monitor commercial vehicles, manage a transport fleet, or improve school bus safety, the right GPS tracking system helps you stay informed about vehicle location and movement.</p>
+                <p>Credence Tracker offers GPS tracking devices and vehicle monitoring solutions designed for different tracking needs. Monitor live vehicle locations, review route history, set geofence alerts, and manage multiple vehicles through a connected tracking platform.</p>
+                <div class="acts">
+                    <a class="btn b1" href="https://credencetracker.com/get-demo">Request a Demo</a>
+                    <a class="btn b2" href="https://shop.credencetracker.com/pages/shop-all-products">Explore Products</a>
+                </div>
+                <div class="trust">
+                    <span><b>Live</b> Vehicle Location</span>
+                    <span><b>AIS-140</b> Certified Options</span>
+                    <span><b>Nagpur</b> Personal &amp; Fleet</span>
+                </div>
+            </div>
+
+            <div class="console">
+                <div class="console-top">
+                    <b><i></i> NAGPUR FLEET COMMAND</b>
+                    <span class="badge">LIVE TRACKING</span>
+                </div>
+                <div class="console-img">
+                    <img src="https://credencetracker.com/wp-content/uploads/2026/11/ChatGPT-Image-Nov-5-2026-05_04_16-PM-1.png"
+                        alt="GPS tracking solutions for vehicles and fleets in Nagpur" width="600" height="440">
+                </div>
+                <div class="console-route">
+                    <div class="route-labels">
+                        <span><b>MIHAN Hub</b></span>
+                        <span><b>Hingna MIDC / City</b></span>
+                    </div>
+                    <div class="route-bar"><div class="route-fill"></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOLUTIONS: INTERACTIVE TABS -->
+    <section class="alt">
+        <div class="w">
+            <div class="lead">
+                <h2>GPS Tracking Devices and Vehicle Tracking Solutions in Nagpur</h2>
+                <p>Every vehicle has different tracking requirements. A two-wheeler owner may need an anti-theft GPS tracker, while a transport company may need to monitor several vehicles from one platform. Explore GPS tracking options based on your requirements:</p>
+            </div>
+            <div class="tabs-wrap">
+                <input type="radio" name="n-tab" id="nt1" checked>
+                <input type="radio" name="n-tab" id="nt2">
+                <input type="radio" name="n-tab" id="nt3">
+                <input type="radio" name="n-tab" id="nt4">
+                <input type="radio" name="n-tab" id="nt5">
+
+                <div class="tab-nav">
+                    <label for="nt1"><svg viewBox="0 0 24 24"><path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>Cars &amp; Personal</label>
+                    <label for="nt2"><svg viewBox="0 0 24 24"><circle cx="5.5" cy="17.5" r="3"/><circle cx="18.5" cy="17.5" r="3"/><path d="M15 6h3l2 5h-5l-3 6.5H6"/></svg>Bikes &amp; Scooters</label>
+                    <label for="nt3"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>Commercial</label>
+                    <label for="nt4"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><circle cx="7.5" cy="19.5" r="1.5"/><circle cx="16.5" cy="19.5" r="1.5"/></svg>School Buses</label>
+                    <label for="nt5"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="3"/><path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 6.9 8 11.7z"/></svg>Transport &amp; Logistics</label>
+                </div>
+
+                <div class="tab-panels">
+                    <div class="tab-panel np1">
+                        <div><h3>GPS Tracker for Cars and Personal Vehicles</h3><p>Keep track of your car's location and movement with a vehicle GPS tracker. Check live location, review previous routes, and receive alerts for selected vehicle activities.</p></div>
+                        <div class="tab-vis"><svg viewBox="0 0 24 24"><path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><b>Personal Car Security</b><span>Live tracking, route history &amp; activity alerts across Nagpur.</span></div>
+                    </div>
+                    <div class="tab-panel np2">
+                        <div><h3>Bike and Two-Wheeler GPS Tracker</h3><p>A GPS tracker for bikes, motorcycles, and scooters helps vehicle owners monitor movement and improve security. Features such as route history, geofencing, vibration alerts, and remote engine cut-off can help you keep track of your two-wheeler.</p></div>
+                        <div class="tab-vis"><svg viewBox="0 0 24 24"><circle cx="5.5" cy="17.5" r="3"/><circle cx="18.5" cy="17.5" r="3"/><path d="M15 6h3l2 5h-5l-3 6.5H6"/></svg><b>Two-Wheeler Protection</b><span>Vibration alerts, geofencing &amp; remote engine cut-off.</span></div>
+                    </div>
+                    <div class="tab-panel np3">
+                        <div><h3>GPS Tracking for Commercial Vehicles</h3><p>Monitor trucks, buses, and other commercial vehicles with a GPS vehicle tracking system. Check vehicle locations, review travel history, and keep track of fleet movement through a central platform.</p></div>
+                        <div class="tab-vis"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg><b>Commercial Fleet Control</b><span>Centralised monitoring for trucks, buses &amp; commercial vehicles.</span></div>
+                    </div>
+                    <div class="tab-panel np4">
+                        <div><h3>School Bus GPS Tracking System</h3><p>School transportation requires better coordination between vehicle operators, school administrators, and parents. A school bus GPS tracking system helps monitor bus locations and supports safer, more organised transportation management.</p></div>
+                        <div class="tab-vis"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><circle cx="7.5" cy="19.5" r="1.5"/><circle cx="16.5" cy="19.5" r="1.5"/></svg><b>School Transport Coordination</b><span>Live bus visibility for schools, operators &amp; parents.</span></div>
+                    </div>
+                    <div class="tab-panel np5">
+                        <div><h3>GPS Tracking for Transport and Logistics Companies</h3><p>Manage multiple vehicles with fleet tracking solutions. Monitor vehicle movement, review routes, check trip history, and use tracking reports to support daily transport operations.</p></div>
+                        <div class="tab-vis"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="3"/><path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 6.9 8 11.7z"/></svg><b>Logistics Fleet Operations</b><span>Trip history, route supervision &amp; fleet reports in one place.</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTS WITH IMAGES -->
+    <section>
+        <div class="w">
+            <div class="lead">
+                <h2>GPS Tracking Products Available for Different Requirements</h2>
+                <p>Choosing the right GPS tracking device depends on the type of vehicle, how you plan to use it, and the features you need.</p>
+            </div>
+            <div class="prod-grid">
+                <div class="prod">
+                    <div class="prod-img"><img src="https://credencetracker.com/wp-content/uploads/2026/09/AIS140-1.webp" alt="AIS 140 GPS Tracker with Panic Button" loading="lazy"></div>
+                    <span class="prod-tag">Commercial &amp; Transit</span>
+                    <h3>AIS 140 GPS Tracker with Panic Button</h3>
+                    <p>Designed for applicable commercial vehicle and public transport requirements, an AIS 140 GPS tracker supports vehicle monitoring and emergency response.</p>
+                    <ul class="t">
+                        <li>Real-time vehicle location tracking</li>
+                        <li>Panic button for emergency alerts</li>
+                        <li>Geofencing and speed alerts</li>
+                        <li>Route history and trip monitoring</li>
+                        <li>Vehicle movement visibility</li>
+                    </ul>
+                </div>
+
+                <div class="prod">
+                    <div class="prod-img"><img src="https://credencetracker.com/wp-content/uploads/2026/09/CR02-2.webp" alt="CR02 GPS Tracker for Bikes and Two-Wheelers" loading="lazy"></div>
+                    <span class="prod-tag">Bikes &amp; Cars</span>
+                    <h3>CR02 GPS Tracker for Bikes and Two-Wheelers</h3>
+                    <p>The CR02 GPS tracker is designed for motorcycles, scooters, and other compatible vehicles. It helps owners monitor vehicle location and movement.</p>
+                    <ul class="t">
+                        <li>Live location updates &amp; route playback</li>
+                        <li>Remote engine cut-off</li>
+                        <li>Geofence, vibration &amp; tamper alerts</li>
+                        <li>IP65 protection</li>
+                    </ul>
+                </div>
+
+                <div class="prod">
+                    <div class="prod-img"><img src="https://credencetracker.com/wp-content/uploads/2026/09/Magnetic-Tracker.png" alt="Magnetic GPS Tracker" loading="lazy"></div>
+                    <span class="prod-tag">Portable Asset</span>
+                    <h3>Magnetic GPS Tracker</h3>
+                    <p>A magnetic GPS tracker is suitable for tracking compatible vehicles and movable assets. Its magnetic mounting design allows convenient placement where the device can be securely installed.</p>
+                    <ul class="t">
+                        <li>GPS location tracking</li>
+                        <li>Vehicle and asset movement monitoring</li>
+                        <li>Anti-theft monitoring</li>
+                        <li>Convenient magnetic mounting</li>
+                    </ul>
+                </div>
+
+                <div class="prod">
+                    <div class="prod-img">
+                        <svg viewBox="0 0 120 70" width="120" height="70" fill="none" stroke="#0f172a" stroke-width="2.5" aria-label="4G Dual Dashcam illustration">
+                            <rect x="20" y="14" width="80" height="42" rx="10" fill="#fff"/>
+                            <circle cx="48" cy="35" r="13" fill="#ff6b15" stroke="#0f172a"/>
+                            <circle cx="48" cy="35" r="5" fill="#0f172a"/>
+                            <circle cx="82" cy="35" r="7" fill="#f4d52c"/>
+                        </svg>
+                    </div>
+                    <span class="prod-tag">Video Telematics</span>
+                    <h3>4G Dual Dashcam</h3>
+                    <p>A 4G dual dashcam helps record road activity from the front and rear of a vehicle. It can support fleet operators who need better visibility into vehicle journeys and driving incidents.</p>
+                    <ul class="t">
+                        <li>Front and rear video recording</li>
+                        <li>4G connectivity</li>
+                        <li>G-sensor and vibration alerts</li>
+                        <li>Two-way audio</li>
+                    </ul>
+                </div>
+
+                <div class="prod">
+                    <div class="prod-img"><img src="https://credencetracker.com/wp-content/uploads/2026/09/E-LOCK-HD.png" alt="Smart E-Lock for Container Tracking" loading="lazy"></div>
+                    <span class="prod-tag">Cargo Security</span>
+                    <h3>Smart E-Lock for Container Tracking</h3>
+                    <p>For businesses managing container movement, a smart E-Lock combines tracking and locking functions to support cargo security.</p>
+                    <ul class="t">
+                        <li>GPS-based container tracking</li>
+                        <li>Remote locking and unlocking</li>
+                        <li>Intelligent security &amp; low-battery alerts</li>
+                        <li>Movement and access monitoring</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOFTWARE PLATFORM -->
+    <section class="dark">
+        <div class="w">
+            <div class="lead">
+                <h2>Manage Your Vehicles with GPS Tracking Software</h2>
+                <p>A GPS tracking device becomes more useful when you can access its information through a tracking platform. Credence Tracker's applications help users monitor vehicles and review tracking information from a connected interface.</p>
+            </div>
+            <div class="grid g3">
+                <div class="card"><h3>Live Vehicle Tracking</h3><p>Check the current location of connected vehicles.</p></div>
+                <div class="card"><h3>Route History</h3><p>Review previous routes and vehicle movement.</p></div>
+                <div class="card"><h3>Geofencing</h3><p>Set virtual boundaries and receive alerts when vehicles enter or leave selected areas.</p></div>
+                <div class="card"><h3>Vehicle Status</h3><p>Check available vehicle activity and status information.</p></div>
+                <div class="card"><h3>Reports</h3><p>Access tracking reports to review vehicle movement and trips.</p></div>
+                <div class="card"><h3>Parking, Towing &amp; Sharing</h3><p>Use available parking/towing monitoring modes and share vehicle location information when required.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHO CAN BENEFIT -->
+    <section class="warm">
+        <div class="w">
+            <div class="lead tc">
+                <h2>Who Can Benefit from GPS Tracking Solutions in Nagpur?</h2>
+                <p>GPS tracking is useful for more than personal vehicle security. Businesses that operate vehicles every day can use tracking systems to improve visibility over their operations.</p>
+            </div>
+            <div class="grid g3">
+                <div class="card"><h3>Transport and Logistics Companies</h3><p>Monitor trucks and commercial vehicles, check route history, and keep track of fleet movement during daily operations.</p></div>
+                <div class="card"><h3>Travel Agencies and Tour Operators</h3><p>Track tourist vehicles and travel buses to stay informed about vehicle locations and journey progress.</p></div>
+                <div class="card"><h3>Schools and Educational Institutions</h3><p>Use school bus tracking solutions to monitor bus movement and support better school transportation coordination.</p></div>
+                <div class="card"><h3>Employee Transportation Services</h3><p>Monitor staff transportation vehicles and review routes to help manage daily employee pickup and drop operations.</p></div>
+                <div class="card"><h3>Delivery and Distribution Businesses</h3><p>Track delivery vehicles and monitor their movement across assigned routes.</p></div>
+                <div class="card"><h3>Fleet Owners &amp; Commercial Operators</h3><p>Manage multiple vehicles through a central tracking platform and review vehicle movement without depending only on manual updates.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BUYING CHECKLIST -->
+    <section>
+        <div class="w">
+            <div class="lead">
+                <h2>Why Choose the Right GPS Tracking System?</h2>
+                <p>Before purchasing a GPS tracker in Nagpur, consider how you plan to use it. A device designed for a two-wheeler may not meet the requirements of a school bus or commercial fleet.</p>
+            </div>
+            <div class="grid g3">
+                <div class="card chk"><h3>Vehicle compatibility</h3><p>Confirm that the tracking device supports your vehicle type.</p></div>
+                <div class="card chk"><h3>Tracking requirements</h3><p>Decide whether you need live location, route history, geofencing, or security alerts.</p></div>
+                <div class="card chk"><h3>Connectivity</h3><p>Check the network and connectivity requirements of the device.</p></div>
+                <div class="card chk"><h3>Tracking platform</h3><p>Understand how you will access location information, reports, and alerts.</p></div>
+                <div class="card chk"><h3>Installation requirements</h3><p>Confirm the installation process and device placement for your vehicle.</p></div>
+                <div class="card chk"><h3>Support and service</h3><p>Check the available technical support and service arrangements before purchasing.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="alt">
+        <div class="w">
+            <div class="lead tc"><h2>Frequently Asked Questions About GPS Tracking in Nagpur</h2></div>
+            <div class="faq">
+                <details open><summary>1. Where can I get a GPS tracker in Nagpur?</summary><p>You can explore GPS tracking devices based on your vehicle and tracking requirements. Credence Tracker offers options for two-wheelers, commercial vehicles, fleets, and other tracking applications. Contact the team to discuss product availability and purchasing details.</p></details>
+                <details><summary>2. Which GPS tracker is suitable for cars and bikes?</summary><p>The suitable GPS tracker depends on the vehicle type and features you need. For compatible two-wheelers, the CR02 GPS tracker offers location tracking, route playback, geofencing, and security alerts. For other vehicles, choose a device designed for the specific vehicle and its requirements.</p></details>
+                <details><summary>3. Can I track my vehicle's live location using a GPS tracker?</summary><p>Yes. Compatible GPS tracking devices can send location information to a connected tracking platform, allowing users to check vehicle location. Live tracking availability and update frequency depend on the device, network connectivity, and service configuration.</p></details>
+                <details><summary>4. Can a GPS tracker help prevent vehicle theft?</summary><p>A GPS tracker can help you monitor vehicle location and receive alerts for certain activities. Features such as geofencing, vibration alerts, and remote engine cut-off on compatible devices can support vehicle security. However, a GPS tracker does not guarantee theft prevention or vehicle recovery.</p></details>
+                <details><summary>5. Is GPS tracking useful for transport and logistics businesses?</summary><p>Yes. GPS tracking helps transport and logistics businesses monitor vehicle locations, review travel routes, check trip history, and manage fleet movement. It can make day-to-day vehicle monitoring more organised.</p></details>
+                <details><summary>6. Can I track multiple vehicles using one GPS tracking platform?</summary><p>Fleet tracking platforms can support monitoring multiple connected vehicles through a central interface. The number of vehicles supported and available features depend on the selected plan and platform configuration.</p></details>
+                <details><summary>7. What is an AIS 140 GPS tracker?</summary><p>An AIS 140 GPS tracker is a vehicle tracking device designed to meet applicable AIS 140 requirements for specified vehicle categories. It can support location tracking, emergency alerts through a panic button, and other monitoring features. Check the device's certification and suitability for your vehicle category before purchase.</p></details>
+                <details><summary>8. How do I choose the right GPS tracking device for my business?</summary><p>Start by identifying the number and types of vehicles you operate. Then consider the tracking features you need, such as live location, route history, geofencing, speed alerts, or fleet reports. You can contact Credence Tracker to discuss a suitable option for your operations.</p></details>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="w">
+            <h2>Find the Right GPS Tracking Solution for Your Vehicle or Business</h2>
+            <p>Whether you need a GPS tracker for your personal vehicle, a bike tracking device, a school bus tracking system, or a fleet management solution, choosing the right device starts with understanding your requirements.</p>
+            <a class="btn b1" href="https://credencetracker.com/get-demo">Request a Demo</a>
+            <a class="btn b2" href="https://shop.credencetracker.com/pages/shop-all-products">Explore All GPS Tracking Products</a>
+        </div>
+    </section>
+</div>
+</body>
+</html>

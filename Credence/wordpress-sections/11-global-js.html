@@ -1,0 +1,73 @@
+﻿<script>
+(function() {
+    var roots = document.querySelectorAll('.ctl');
+    if (roots.length && 'IntersectionObserver' in window) {
+        roots.forEach(function(r) { r.classList.add('js-ready'); });
+        var io = new IntersectionObserver(function(entries) {
+            entries.forEach(function(e) {
+                if (e.isIntersecting) {
+                    e.target.classList.add('in');
+                    io.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.ctl .reveal').forEach(function(el) { io.observe(el); });
+    }
+
+    var mapData = {
+        mh31: { title: "Truck MH 31 â€” Trip report", sub: "Live GPS location â€¢ Distance, stops and route history", pill: "Moving on Route", cls: "" },
+        dl04: { title: "Van DL 04 â€” Delivery stop", sub: "Last-mile movement â€¢ Stop duration & route check", pill: "Idle at Stop", cls: "idle" },
+        gj01: { title: "Tanker GJ 01 â€” Warehouse geofence", sub: "Geofence alert â€¢ Entry & exit boundary monitoring", pill: "Geofence Triggered", cls: "alert" }
+    };
+
+    document.querySelectorAll('.ctl .veh-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            var id = btn.getAttribute('data-veh');
+            document.querySelectorAll('.ctl .veh-btn').forEach(function(b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            ['mh31', 'dl04', 'gj01'].forEach(function(k) {
+                var el = document.getElementById('ctl-r-' + k);
+                if (el) el.style.display = (k === id) ? 'block' : 'none';
+            });
+            var d = mapData[id];
+            document.getElementById('ctl-read-title').textContent = d.title;
+            document.getElementById('ctl-read-sub').textContent = d.sub;
+            var pill = document.getElementById('ctl-read-pill');
+            pill.textContent = d.pill;
+            pill.className = 'status-pill' + (d.cls ? ' ' + d.cls : '');
+        });
+    });
+
+    var recData = {
+        wired: { title: "Wired GPS Trackers", desc: "Fixed installation with a continuous connection to the vehicle's electrical systemâ€”suited to trucks and delivery vans" },
+        ais140: { title: "AIS 140 GPS Trackers", desc: "Relevant for applicable regulated commercial transportation requirements, with panic button support where configured" },
+        magnetic: { title: "Magnetic GPS Trackers", desc: "Portable installation for selected assets and equipment, depending on battery capacity and tracking needs" },
+        obd: { title: "OBD GPS Trackers", desc: "Plug into a compatible vehicle's OBD port for simple installation (check compatibility before installing)" }
+    };
+
+    var curSize = "1-10 vehicles", curRec = "wired";
+    function updateRec() {
+        var r = recData[curRec];
+        document.getElementById('ctl-rec-title').textContent = r.title;
+        document.getElementById('ctl-rec-desc').textContent = r.desc + " (" + curSize + ").";
+    }
+
+    document.querySelectorAll('#ctl-size-row .q-pill').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('#ctl-size-row .q-pill').forEach(function(b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            curSize = btn.getAttribute('data-size');
+            updateRec();
+        });
+    });
+
+    document.querySelectorAll('#ctl-type-row .q-pill').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('#ctl-type-row .q-pill').forEach(function(b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            curRec = btn.getAttribute('data-rec');
+            updateRec();
+        });
+    });
+})();
+</script>

@@ -1,0 +1,562 @@
+<!--
+CONCEPT 3 (Main.dc.html): Interactive Live Fleet Map & Setup Builder
+GPS Tracking for Healthcare Transport | Credence Tracker
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Concept 3 — Interactive Live Fleet Map &amp; Setup Builder | Healthcare GPS Tracking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+    body { margin: 0; background: #fff; }
+
+    .ct {
+        --or: #f4831f;
+        --or2: #ff6b15;
+        --ye: #F4D52C;
+        --nv: #0F172A;
+        --nv2: #162033;
+        --tx: #475569;
+        --bg: #fff7ef;
+        --slate: #f8fafc;
+        --ln: #e2e8f0;
+        font-family: 'Poppins', sans-serif;
+        color: var(--tx);
+        line-height: 1.7;
+        font-size: 16px;
+    }
+
+    .ct * { box-sizing: border-box; }
+    .ct h1, .ct h2, .ct h3, .ct h4 { color: var(--nv); margin: 0; line-height: 1.25; font-weight: 700; }
+    .ct p { margin: 0 0 14px; }
+    .ct a { text-decoration: none; }
+    .ct .w { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    .ct section { padding: 80px 0; }
+
+    .ct .bd {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: #fff; border: 1px solid var(--ln); color: var(--or2);
+        font-weight: 600; font-size: 13px; padding: 6px 14px;
+        border-radius: 50px; margin-bottom: 16px;
+    }
+    .ct .bd:before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--or); }
+
+    .ct h2 { font-size: clamp(26px, 3.4vw, 40px); margin-bottom: 16px; }
+    .ct .hd { max-width: 760px; margin: 0 auto 46px; text-align: center; }
+
+    .ct .btn {
+        display: inline-block; padding: 14px 28px; border-radius: 10px;
+        font-weight: 600; font-size: 15px; transition: .2s;
+        border: 2px solid transparent; cursor: pointer;
+    }
+    .ct .b1 { background: linear-gradient(135deg, var(--or), var(--or2)); color: #fff; box-shadow: 0 10px 24px rgba(244, 131, 31, .3); }
+    .ct .b1:hover { transform: translateY(-2px); color: #fff; }
+    .ct .b2 { background: transparent; color: #fff; border-color: rgba(255,255,255,.45); }
+    .ct .b2:hover { background: var(--ye); border-color: var(--ye); color: var(--nv); }
+    .ct .b3 { background: var(--ye); color: var(--nv); }
+    .ct .b3:hover { background: #fff; }
+
+    /* HERO */
+    .ct .hero {
+        background: linear-gradient(135deg, #0b1324 0%, #16233d 100%);
+        padding: 88px 0; color: #cbd5e1;
+    }
+    .ct .hero .g { display: grid; grid-template-columns: 1.06fr .94fr; gap: 48px; align-items: center; }
+    .ct .hero h1 { color: #fff; font-size: clamp(30px, 4.4vw, 50px); margin-bottom: 18px; }
+    .ct .hero .bd { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.16); color: var(--ye); }
+    .ct .hero p { font-size: 16.5px; max-width: 580px; }
+    .ct .bt { display: flex; gap: 14px; flex-wrap: wrap; margin: 24px 0 28px; }
+    .ct .tr { display: flex; gap: 24px; flex-wrap: wrap; color: #fff; font-size: 14px; }
+    .ct .tr span:before { content: "✓ "; color: var(--ye); font-weight: 700; }
+
+    .ct .hero-glass {
+        position: relative; background: #fff; border-radius: 18px; padding: 12px;
+        box-shadow: 0 28px 60px rgba(0,0,0,.4);
+    }
+    .ct .hero-glass svg { width: 100%; height: auto; display: block; border-radius: 12px; }
+    .ct .glass-bar {
+        margin-top: 10px; background: var(--nv); color: #cbd5e1;
+        border-radius: 12px; padding: 12px 16px;
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; font-size: 12px;
+    }
+    .ct .glass-bar b { display: block; color: #fff; font-size: 13px; }
+    .ct .glass-bar i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; }
+
+    /* INTERACTIVE FLEET DASHBOARD (.in) */
+    .ct .in { background: var(--slate); }
+    .ct .in .g { display: grid; grid-template-columns: 1.05fr .95fr; gap: 46px; align-items: center; }
+
+    .ct .dash-box {
+        background: var(--nv); border-radius: 18px; padding: 16px;
+        box-shadow: 0 22px 50px rgba(15, 23, 42, .22); border: 1px solid #243249;
+    }
+    .ct .dash-grid { display: grid; grid-template-columns: 165px 1fr; gap: 12px; }
+    .ct .veh-list { display: flex; flex-direction: column; gap: 8px; }
+    .ct .v-btn {
+        background: #162033; border: 1px solid #263552; color: #cbd5e1;
+        border-radius: 10px; padding: 10px 12px; text-align: left;
+        cursor: pointer; font-family: inherit; font-size: 12.5px; transition: .2s;
+        display: flex; align-items: center; gap: 8px;
+    }
+    .ct .v-btn i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+    .ct .v-btn.active { background: var(--or2); border-color: var(--or2); color: #fff; font-weight: 600; }
+    .ct .v-btn:hover:not(.active) { border-color: var(--or2); }
+
+    .ct .dash-map svg { width: 100%; height: auto; display: block; border-radius: 10px; }
+    .ct .readout {
+        margin-top: 12px; background: #162033; border: 1px solid #263552;
+        border-radius: 10px; padding: 11px 14px; color: #cbd5e1;
+        display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+        font-size: 13px;
+    }
+    .ct .readout b { color: #fff; font-size: 14px; }
+    .ct .r-pill {
+        padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
+        background: rgba(34, 197, 94, .2); color: #4ade80;
+    }
+
+    .ct .pt { display: flex; gap: 14px; margin-top: 18px; }
+    .ct .pt div { flex: 1; background: #fff; border-radius: 14px; padding: 16px; border: 1px solid var(--ln); font-size: 14px; }
+    .ct .pt b { display: block; color: var(--or2); font-size: 15px; }
+
+    /* USE CASES & FEATURES */
+    .ct .use { background: #fff; }
+    .ct .gr { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .ct .cd { background: var(--slate); border: 1px solid var(--ln); border-radius: 16px; padding: 26px; transition: .25s; }
+    .ct .cd:hover { transform: translateY(-4px); border-color: var(--or); box-shadow: 0 16px 34px rgba(15, 23, 42, .07); }
+    .ct .wide { grid-column: span 2; }
+    .ct .ic {
+        width: 48px; height: 48px; border-radius: 12px;
+        background: linear-gradient(135deg, var(--or), var(--or2));
+        display: grid; place-items: center; margin-bottom: 16px;
+    }
+    .ct .ic svg { width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .ct .cd h3 { font-size: 18.5px; margin-bottom: 8px; }
+    .ct .cd p { font-size: 14.5px; }
+    .ct .cd ul { list-style: none; padding: 0; margin: 12px 0; }
+    .ct .cd li { padding-left: 22px; position: relative; font-size: 14.5px; margin-bottom: 6px; }
+    .ct .cd li:before { content: "✓"; position: absolute; left: 0; color: var(--or); font-weight: 700; }
+    .ct .nt { font-size: 13px; background: var(--bg); border-left: 3px solid var(--ye); padding: 10px 12px; border-radius: 8px; margin: 0 !important; }
+
+    .ct .ft { background: var(--nv); color: #cbd5e1; }
+    .ct .ft h2, .ct .ft h3 { color: #fff; }
+    .ct .ft .bd { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.15); color: var(--ye); }
+    .ct .ft .cd { background: var(--nv2); border-color: #243249; }
+    .ct .ft .cd p { color: #cbd5e1; }
+    .ct .ft .dn { text-align: center; margin-top: 28px; font-size: 14px; color: #94a3b8; }
+
+    /* WHO */
+    .ct .wh { background: #fff; }
+    .ct .wg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .ct .wi { display: flex; gap: 14px; padding: 22px; border-radius: 14px; background: var(--bg); border: 1px solid #f1e3d3; }
+    .ct .wi i { flex: 0 0 12px; height: 12px; border-radius: 50%; background: var(--or); margin-top: 9px; }
+    .ct .wi h4 { font-size: 16px; margin-bottom: 4px; }
+    .ct .wi p { font-size: 14px; margin: 0; }
+
+    /* INTERACTIVE SETUP BUILDER (.su) */
+    .ct .su { background: var(--bg); }
+    .ct .su .g { display: grid; grid-template-columns: 1.05fr .95fr; gap: 44px; align-items: start; }
+    .ct .sl { list-style: none; padding: 0; margin: 18px 0 0; }
+    .ct .sl li { padding: 7px 0 7px 28px; position: relative; }
+    .ct .sl li:before { content: ""; position: absolute; left: 0; top: 15px; width: 12px; height: 12px; border-radius: 3px; background: var(--or); transform: rotate(45deg) scale(.75); }
+
+    .ct .builder-card {
+        background: var(--nv); color: #cbd5e1; border-radius: 20px; padding: 30px;
+        box-shadow: 0 22px 50px rgba(15, 23, 42, .2);
+    }
+    .ct .builder-card h3 { color: #fff; margin-bottom: 6px; }
+    .ct .opt-lbl { font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: #94a3b8; margin: 16px 0 8px; display: block; }
+    .ct .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ct .q-pill {
+        background: #162033; border: 1px solid #2a3b59; color: #cbd5e1;
+        padding: 7px 13px; border-radius: 8px; font-family: inherit; font-size: 12.5px;
+        cursor: pointer; transition: .2s;
+    }
+    .ct .q-pill.active { background: var(--or2); border-color: var(--or2); color: #fff; font-weight: 600; }
+
+    .ct .rec-summary {
+        margin-top: 20px; background: #162033; border: 1px solid #2a3b59;
+        border-radius: 12px; padding: 18px;
+    }
+    .ct .rec-summary small { color: var(--ye); font-weight: 700; text-transform: uppercase; font-size: 11px; letter-spacing: .07em; display: block; margin-bottom: 4px; }
+    .ct .rec-summary p { font-size: 13.5px; margin: 0 0 14px; color: #fff; }
+
+    /* STICKY 2-COLUMN FAQ */
+    .ct .fq { background: var(--slate); }
+    .ct .faq-split { display: grid; grid-template-columns: .75fr 1.25fr; gap: 44px; align-items: start; }
+    .ct .faq-side { position: sticky; top: 24px; background: #fff; border: 1px solid var(--ln); border-radius: 16px; padding: 28px; }
+
+    .ct details { border: 1px solid var(--ln); border-radius: 14px; margin-bottom: 12px; background: #fff; }
+    .ct details[open] { border-color: var(--or); }
+    .ct summary { cursor: pointer; list-style: none; padding: 18px 54px 18px 22px; font-weight: 600; color: var(--nv); position: relative; font-size: 16px; }
+    .ct summary::-webkit-details-marker { display: none; }
+    .ct summary:after { content: "+"; position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font-size: 22px; color: var(--or2); }
+    .ct details[open] summary:after { content: "–"; }
+    .ct details p { padding: 0 22px 20px; margin: 0; font-size: 15px; }
+
+    /* CTA */
+    .ct .cta { padding: 60px 0 80px; background: var(--slate); }
+    .ct .cb { background: linear-gradient(135deg, var(--or), var(--or2)); border-radius: 24px; padding: 54px 36px; text-align: center; color: #fff; }
+    .ct .cb h2 { color: #fff; max-width: 760px; margin: 0 auto 14px; }
+    .ct .cb p { max-width: 680px; margin: 0 auto 24px; color: #fff; }
+    .ct .cb .bt { justify-content: center; margin: 0; }
+
+    @media(max-width:991px) {
+        .ct section { padding: 56px 0; }
+        .ct .hero .g, .ct .in .g, .ct .su .g, .ct .faq-split, .ct .dash-grid { grid-template-columns: 1fr; }
+        .ct .faq-side { position: static; }
+        .ct .gr, .ct .wg { grid-template-columns: repeat(2, 1fr); }
+        .ct .wide { grid-column: span 2; }
+    }
+
+    @media(max-width:600px) {
+        .ct .gr, .ct .wg, .ct .glass-bar { grid-template-columns: 1fr; }
+        .ct .wide { grid-column: auto; }
+        .ct .pt { flex-direction: column; }
+        .ct .btn { width: 100%; text-align: center; }
+    }
+</style>
+</head>
+<body>
+
+<div class="ct">
+    <!-- HERO -->
+    <section class="hero">
+        <div class="w g">
+            <div>
+                <span class="bd">GPS tracking for hospitals &amp; ambulance fleets</span>
+                <h1>GPS Tracking for Healthcare Transport</h1>
+                <p>Hospitals and healthcare transport providers depend on vehicles to move patients, respond to
+                    transport requests and support daily operations. See where your vehicles are, review their journeys
+                    and manage daily fleet operations from one place.</p>
+                <div class="bt">
+                    <a class="btn b1" href="https://credencetracker.com/get-a-demo/">Book a Free Demo</a>
+                    <a class="btn b2" href="#ct-contact">Share Fleet Details</a>
+                </div>
+                <div class="tr"><span>Live vehicle location</span><span>Trip history</span><span>Geofencing</span></div>
+            </div>
+
+            <div class="hero-glass">
+                <svg viewBox="0 0 520 330" role="img" aria-label="Ambulance fleet shown on a live tracking map">
+                    <rect width="520" height="330" rx="12" fill="#eef3f9" />
+                    <g stroke="#fff" stroke-width="14" fill="none">
+                        <path d="M-10 250 L200 195 L330 250 L540 180" />
+                        <path d="M130 -10 L170 165 L150 340" />
+                        <path d="M380 -10 L340 155 L400 340" />
+                    </g>
+                    <rect x="215" y="85" width="90" height="68" rx="10" fill="#dcfce7" />
+                    <path d="M62 270 C140 240 160 190 235 175 S330 120 390 80" stroke="#f4831f" stroke-width="5" stroke-dasharray="3 10" stroke-linecap="round" fill="none" />
+                    <circle cx="260" cy="118" r="44" fill="#f4831f" opacity=".14" stroke="#f4831f" stroke-dasharray="6 6" />
+                    <rect x="238" y="92" width="44" height="50" rx="8" fill="#0F172A" />
+                    <path d="M260 102v30M245 117h30" stroke="#fff" stroke-width="8" stroke-linecap="round" />
+                    <g transform="translate(40 235)">
+                        <rect x="0" y="12" width="44" height="26" rx="5" fill="#fff" stroke="#0F172A" stroke-width="2.5" />
+                        <rect x="44" y="20" width="16" height="18" rx="3" fill="#F4D52C" stroke="#0F172A" stroke-width="2.5" />
+                        <circle cx="12" cy="42" r="5.5" fill="#0F172A" />
+                        <circle cx="50" cy="42" r="5.5" fill="#0F172A" />
+                        <path d="M22 18v14M15 25h14" stroke="#e11d48" stroke-width="3.5" />
+                    </g>
+                </svg>
+                <div class="glass-bar">
+                    <div><b><i style="background:#22c55e"></i>Ambulance 03</b>En route · live location</div>
+                    <div><b><i style="background:#f4831f"></i>Geofence</b>Hospital boundary alert</div>
+                    <div><b><i style="background:#F4D52C"></i>Trip History</b>Route &amp; movement logs</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE DASHBOARD (.in) -->
+    <section class="in">
+        <div class="w g">
+            <div class="dash-box">
+                <div class="dash-grid">
+                    <div class="veh-list" role="tablist" aria-label="Select healthcare vehicle">
+                        <button type="button" class="v-btn active" data-hv="amb1"><i style="background:#22c55e"></i>Ambulance 01</button>
+                        <button type="button" class="v-btn" data-hv="amb2"><i style="background:#f4831f"></i>Ambulance 02</button>
+                        <button type="button" class="v-btn" data-hv="pat1"><i style="background:#22c55e"></i>Patient van 01</button>
+                        <button type="button" class="v-btn" data-hv="stf1"><i style="background:#F4D52C"></i>Staff car 01</button>
+                    </div>
+                    <div class="dash-map">
+                        <svg viewBox="0 0 320 230" role="img" aria-label="Interactive healthcare vehicle map">
+                            <rect width="320" height="230" rx="10" fill="#e2e8f0" />
+                            <path d="M0 175 L130 120 L200 155 L320 85" stroke="#fff" stroke-width="12" fill="none" />
+                            <path d="M100 0 L120 230" stroke="#fff" stroke-width="9" />
+                            <circle id="hv-ring" cx="75" cy="145" r="22" fill="#22c55e" opacity=".25" />
+                            <circle cx="75" cy="145" r="9" fill="#22c55e" stroke="#fff" stroke-width="2" />
+                            <circle cx="170" cy="140" r="9" fill="#f4831f" stroke="#fff" stroke-width="2" />
+                            <circle cx="245" cy="110" r="9" fill="#22c55e" stroke="#fff" stroke-width="2" />
+                            <circle cx="112" cy="70" r="9" fill="#F4D52C" stroke="#0F172A" stroke-width="2" />
+                        </svg>
+                    </div>
+                </div>
+                <div class="readout">
+                    <div>
+                        <b id="hv-title">Ambulance 01 — Live GPS</b>
+                        <div id="hv-sub">Tracked on active route • Centralised dashboard view</div>
+                    </div>
+                    <span class="r-pill" id="hv-pill">On Route</span>
+                </div>
+            </div>
+
+            <div>
+                <span class="bd">Better location visibility</span>
+                <h2>Manage Healthcare Vehicles with Better Location Visibility</h2>
+                <p>Healthcare transport involves more than moving vehicles from one location to another. Hospitals need
+                    to coordinate ambulance services, patient transport vehicles, staff vehicles and other transport
+                    operations without losing track of where their vehicles are.</p>
+                <p>Without a centralised tracking system, transport teams may need to contact drivers individually to
+                    check their locations. A GPS vehicle tracking system gives authorised staff access to location
+                    information through tracking software, instead of depending only on phone calls and manual updates.</p>
+                <div class="pt">
+                    <div><b>Without tracking</b>Phone calls and manual driver updates</div>
+                    <div><b>With Credence Tracker</b>One platform for every vehicle</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- USE CASES -->
+    <section class="use">
+        <div class="w">
+            <div class="hd"><span class="bd">Solutions</span>
+                <h2>GPS Tracking Solutions for Different Healthcare Transport Needs</h2>
+                <p>Different healthcare organisations use vehicles for different purposes. A tracking solution can help
+                    manage these operations based on the type of fleet and its requirements.</p>
+            </div>
+            <div class="gr">
+                <div class="cd wide">
+                    <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 16V7h11v9M14 10h4l3 3v3h-3M12 9v4M10 11h4"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></div>
+                    <h3>Ambulance Fleet Tracking</h3>
+                    <p>When several ambulances are on the road, knowing their locations helps dispatch teams coordinate vehicle assignments and understand ongoing movement. Authorised transport teams can:</p>
+                    <ul>
+                        <li>View the location of tracked ambulances.</li>
+                        <li>Check vehicle movement during operations.</li>
+                        <li>Review previous routes and trip information, where available.</li>
+                        <li>Coordinate vehicles operating in different areas.</li>
+                        <li>Monitor fleet activity through a centralised tracking platform.</li>
+                    </ul>
+                    <p class="nt">GPS tracking supports ambulance fleet coordination. It does not replace emergency dispatch procedures, communication systems or medical response protocols.</p>
+                </div>
+                <div class="cd">
+                    <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 21V5a1 1 0 011-1h9a1 1 0 011 1v16M15 10h4a1 1 0 011 1v10M2 21h20M9 8v5M6.5 10.5h5"/></svg></div>
+                    <h3>Hospital Fleet Management</h3>
+                    <p>Hospitals may operate ambulances, patient transport vehicles, administrative vehicles and staff transport vehicles. GPS tracking helps authorised staff view vehicle locations and review movement across the fleet, supporting better coordination between hospital transport departments and fleet operators.</p>
+                </div>
+                <div class="cd">
+                    <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 17V8h12v9M15 11h3l3 3v3h-3"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div>
+                    <h3>Patient Transport Vehicle Tracking</h3>
+                    <p>Not every healthcare journey requires an ambulance. GPS tracking helps transport teams check vehicle locations and review journeys for scheduled patient transfers and hospital visits, without depending entirely on manual driver updates.</p>
+                </div>
+                <div class="cd">
+                    <div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6"/></svg></div>
+                    <h3>Medical Staff &amp; Hospital Transport Monitoring</h3>
+                    <p>Vehicles for doctors, nurses, technicians and other staff can be tracked to understand where they operate and to review movement history. Fleet managers get a centralised way to monitor regular staff transportation.</p>
+                </div>
+                <div class="cd wide">
+                    <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+                    <h3>Multi-Location Healthcare Fleet Management</h3>
+                    <p>Large hospitals, healthcare groups and transport operators may manage vehicles across multiple branches, facilities or service areas. A GPS tracking platform brings vehicle location information together, so authorised users can monitor their fleet from a central dashboard and maintain better visibility across operations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="ft">
+        <div class="w">
+            <div class="hd"><span class="bd">Benefits</span>
+                <h2>How GPS Tracking Helps Healthcare Transport Operations</h2>
+                <p style="color:#cbd5e1">A GPS tracking system can support daily transport management in several practical ways.</p>
+            </div>
+            <div class="gr">
+                <div class="cd">
+                    <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></div>
+                    <h3>Real-Time Vehicle Location</h3>
+                    <p>Check the current location of tracked vehicles through the platform, so administrators and transport managers know where vehicles are operating.</p>
+                </div>
+                <div class="cd">
+                    <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 19c0-6 4-4 8-8s2-7 8-7M4 19h.01M20 4h.01"/></svg></div>
+                    <h3>Route and Trip History</h3>
+                    <p>Review previous vehicle routes and trip information, depending on the tracking device and software configuration, to maintain operational records.</p>
+                </div>
+                <div class="cd">
+                    <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+                    <h3>Geofencing for Healthcare Facilities</h3>
+                    <p>Create a virtual boundary around hospitals, clinics or transport facilities, when supported. Configured alerts show when a tracked vehicle enters or leaves a selected area.</p>
+                </div>
+                <div class="cd">
+                    <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+                    <h3>Centralised Fleet Monitoring</h3>
+                    <p>Manage location visibility for multiple vehicles through one platform rather than checking each one separately, ideal for several ambulances, patient transport or staff vehicles.</p>
+                </div>
+                <div class="cd wide">
+                    <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+                    <h3>Vehicle Movement Reports</h3>
+                    <p>Use available tracking reports to review vehicle movement and trip activity. These records help transport managers understand fleet usage and support internal operational reviews.</p>
+                </div>
+            </div>
+            <p class="dn">The availability of specific features, reports and alerts depends on the selected GPS device, software plan and configuration.</p>
+        </div>
+    </section>
+
+    <!-- WHO -->
+    <section class="wh">
+        <div class="w">
+            <div class="hd"><span class="bd">Who it's for</span>
+                <h2>Who Can Use GPS Tracking for Healthcare Transport?</h2>
+                <p>Credence Tracker's GPS tracking solutions suit healthcare organisations and transport operators that need better visibility of their vehicles.</p>
+            </div>
+            <div class="wg">
+                <div class="wi"><i></i><div><h4>Hospitals and multispecialty hospitals</h4><p>Manage ambulances, patient transport vehicles and hospital-owned transport fleets.</p></div></div>
+                <div class="wi"><i></i><div><h4>Ambulance service providers</h4><p>Monitor vehicles operating across different service areas.</p></div></div>
+                <div class="wi"><i></i><div><h4>Private ambulance operators</h4><p>Maintain visibility of vehicles assigned to different locations.</p></div></div>
+                <div class="wi"><i></i><div><h4>Patient transport companies</h4><p>Track vehicles used for scheduled patient transfers.</p></div></div>
+                <div class="wi"><i></i><div><h4>Diagnostic and healthcare service providers</h4><p>Manage vehicles used for staff and operational transportation.</p></div></div>
+                <div class="wi"><i></i><div><h4>Healthcare groups with multiple branches</h4><p>View vehicle activity across facilities through a centralised platform.</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE SETUP BUILDER (.su) -->
+    <section class="su" id="ct-contact">
+        <div class="w g">
+            <div>
+                <span class="bd">Credence Tracker</span>
+                <h2>How Credence Tracker Supports Healthcare Fleet Management</h2>
+                <p>Credence Tracker provides GPS tracking devices and tracking software for organisations that need to monitor their vehicle fleets, bringing vehicle location information and fleet activity into one place. Depending on the selected device and software configuration, the setup can support:</p>
+                <ul class="sl">
+                    <li>GPS-based vehicle location tracking.</li>
+                    <li>Monitoring multiple vehicles through a central platform.</li>
+                    <li>Reviewing vehicle routes and trip history.</li>
+                    <li>Configuring geofences for selected locations.</li>
+                    <li>Accessing available vehicle movement reports.</li>
+                    <li>Choosing suitable GPS devices based on vehicle type and installation requirements.</li>
+                </ul>
+                <h3 style="margin:30px 0 10px;font-size:22px">Choose the Right GPS Tracking Setup for Your Healthcare Fleet</h3>
+                <p>Not every healthcare transport vehicle requires the same type of GPS device. The right setup depends on the vehicle, operating conditions, installation requirements and tracking needs. Our team can help you identify a suitable setup based on your fleet size and operational needs.</p>
+            </div>
+
+            <div class="builder-card">
+                <h3>Configure Your Healthcare Fleet Brief</h3>
+                <p style="margin:0;font-size:14px">Select your fleet details to prepare a tailored enquiry for our team.</p>
+
+                <span class="opt-lbl">1. Fleet Size</span>
+                <div class="pill-row" id="hb-size">
+                    <button type="button" class="q-pill active" data-val="1–10 vehicles">1–10 Vehicles</button>
+                    <button type="button" class="q-pill" data-val="11–30 vehicles">11–30 Vehicles</button>
+                    <button type="button" class="q-pill" data-val="30+ vehicles">30+ Vehicles</button>
+                </div>
+
+                <span class="opt-lbl">2. Vehicle Mix</span>
+                <div class="pill-row" id="hb-type">
+                    <button type="button" class="q-pill active" data-val="Ambulances">Ambulances</button>
+                    <button type="button" class="q-pill" data-val="Patient transport vans">Patient Vans</button>
+                    <button type="button" class="q-pill" data-val="Staff &amp; admin cars">Staff Cars</button>
+                    <button type="button" class="q-pill" data-val="Mixed hospital fleet">Mixed Fleet</button>
+                </div>
+
+                <span class="opt-lbl">3. Primary Priority</span>
+                <div class="pill-row" id="hb-feat">
+                    <button type="button" class="q-pill active" data-val="Live location tracking">Live Location</button>
+                    <button type="button" class="q-pill" data-val="Hospital geofencing alerts">Geofencing</button>
+                    <button type="button" class="q-pill" data-val="Route &amp; trip history">Trip History</button>
+                </div>
+
+                <div class="rec-summary">
+                    <small>Your Fleet Summary</small>
+                    <p id="hb-out">1–10 vehicles · Ambulances · Live location tracking</p>
+                    <a class="btn b1" style="width:100%;text-align:center" href="https://credencetracker.com/contact-us/">Talk to Our Team</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STICKY 2-COLUMN FAQ -->
+    <section class="fq">
+        <div class="w faq-split">
+            <div class="faq-side">
+                <span class="bd">FAQ</span>
+                <h2>Frequently Asked Questions</h2>
+                <p>Common questions about GPS tracking for ambulances, hospital fleets and patient transport.</p>
+                <a class="btn b1" href="https://credencetracker.com/get-a-demo/">Book a Free Demo</a>
+            </div>
+            <div>
+                <details open><summary>Can a hospital track all its ambulances live from one dashboard?</summary><p>Yes. With GPS devices installed in ambulances and connected to a compatible tracking platform, authorised hospital staff can view the locations of multiple vehicles from one dashboard. This helps transport teams monitor vehicles operating across different areas.</p></details>
+                <details><summary>Can GPS tracking help identify the nearest ambulance to a pickup location?</summary><p>GPS tracking provides vehicle location information that helps transport teams understand where their ambulances are. Automatically identifying and assigning the nearest available ambulance depends on whether the software supports vehicle proximity or dispatch management features.</p></details>
+                <details><summary>Does an ambulance need an internet connection for GPS tracking?</summary><p>A GPS tracker uses satellite signals to determine its location and a mobile network connection, generally through a SIM card, to send location data to the tracking platform. Updates may be affected in areas with poor network coverage.</p></details>
+                <details><summary>Can we track ambulances operating outside the city or in rural areas?</summary><p>Yes, GPS tracking can provide vehicle location information in rural and remote areas when GPS signals and supported mobile network coverage are available. Tracking updates may become limited in areas with weak network connectivity.</p></details>
+                <details><summary>Can GPS tracking send an alert when an ambulance reaches a hospital?</summary><p>If the tracking platform supports geofencing, a virtual boundary can be created around a hospital or healthcare facility. The system can then send an alert when a tracked vehicle enters or leaves the selected area.</p></details>
+                <details><summary>Can we install GPS trackers in ambulances that are already in use?</summary><p>In many cases, GPS tracking devices can be installed in existing ambulances. The suitable device and installation method depend on the vehicle's electrical system, model and tracking requirements.</p></details>
+                <details><summary>Can the same GPS tracking system monitor ambulances, patient transport vehicles and staff vehicles?</summary><p>Yes. Different vehicle types can be monitored through a compatible fleet tracking platform when suitable GPS devices are installed. This allows hospitals to manage ambulances, patient transport vehicles and staff transport fleets through one system.</p></details>
+                <details><summary>Can hospital management check the previous routes and trips of an ambulance?</summary><p>If the selected GPS device and software support route history, authorised users can review previous vehicle routes and trip information. This helps transport managers understand vehicle movement and review completed journeys.</p></details>
+                <details><summary>How many ambulances or healthcare vehicles can we track using one system?</summary><p>The number of vehicles depends on the software plan, device compatibility and account configuration. Hospitals and ambulance operators can share their fleet size with Credence Tracker to discuss a suitable tracking setup.</p></details>
+                <details><summary>How much does GPS tracking for an ambulance or hospital fleet cost?</summary><p>The cost depends on the number of vehicles, GPS device type, installation requirements, connectivity and software requirements. Contact Credence Tracker with your fleet details to discuss suitable tracking options and pricing.</p></details>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="w">
+            <div class="cb">
+                <h2>Improve Vehicle Visibility Across Your Healthcare Transport Fleet</h2>
+                <p>Managing healthcare transport becomes more organised when your team has reliable vehicle location information. From ambulance fleet tracking to hospital vehicle management and patient transport monitoring, GPS tracking helps you understand vehicle movement and coordinate transport operations.</p>
+                <p><strong>Looking for GPS tracking for your hospital, ambulance service or healthcare transport fleet?</strong> Get in touch with our team to discuss your requirements.</p>
+                <div class="bt"><a class="btn b3" href="https://credencetracker.com/get-a-demo/">Book a Free Demo</a><a class="btn b2" href="tel:+917030811155">Call +91 7030811155</a></div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script>
+(function() {
+    var hvData = {
+        amb1: { title: "Ambulance 01 — Live GPS", sub: "Tracked on active route • Centralised dashboard view", pill: "On Route", cx: 75, cy: 145, color: "#22c55e" },
+        amb2: { title: "Ambulance 02 — Geofence Alert", sub: "Hospital boundary entry/exit monitoring", pill: "At Facility", cx: 170, cy: 140, color: "#f4831f" },
+        pat1: { title: "Patient van 01 — Scheduled Transfer", sub: "Route & trip history active", pill: "In Transit", cx: 245, cy: 110, color: "#22c55e" },
+        stf1: { title: "Staff car 01 — Staff Shuttle", sub: "Daily operational movement tracking", pill: "Active", cx: 112, cy: 70, color: "#F4D52C" }
+    };
+
+    document.querySelectorAll('.ct .v-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            var id = btn.getAttribute('data-hv');
+            document.querySelectorAll('.ct .v-btn').forEach(function(b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            var d = hvData[id];
+            document.getElementById('hv-title').textContent = d.title;
+            document.getElementById('hv-sub').textContent = d.sub;
+            document.getElementById('hv-pill').textContent = d.pill;
+            var ring = document.getElementById('hv-ring');
+            ring.setAttribute('cx', d.cx);
+            ring.setAttribute('cy', d.cy);
+            ring.setAttribute('fill', d.color);
+        });
+    });
+
+    var state = { size: "1–10 vehicles", type: "Ambulances", feat: "Live location tracking" };
+    function updateBrief() {
+        document.getElementById('hb-out').textContent = state.size + " · " + state.type + " · " + state.feat;
+    }
+
+    function bindGroup(sel, key) {
+        document.querySelectorAll(sel + ' .q-pill').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll(sel + ' .q-pill').forEach(function(b) { b.classList.remove('active'); });
+                btn.classList.add('active');
+                state[key] = btn.getAttribute('data-val');
+                updateBrief();
+            });
+        });
+    }
+    bindGroup('#hb-size', 'size');
+    bindGroup('#hb-type', 'type');
+    bindGroup('#hb-feat', 'feat');
+})();
+</script>
+
+</body>
+</html>

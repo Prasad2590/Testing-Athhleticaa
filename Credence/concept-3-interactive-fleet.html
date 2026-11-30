@@ -1,0 +1,1110 @@
+<!--
+CONCEPT 3: Interactive Fleet Map & Quote Builder (Conversion-Focused)
+SEO (set in Yoast / Rank Math)
+Title: GPS Tracking for Logistics Companies | Fleet Solutions
+Description: Improve fleet visibility with GPS tracking for logistics companies. Monitor vehicle locations, routes and trips with reliable fleet tracking solutions.
+Slug: /gps-tracking-for-logistics-companies/
+Paste into: Elementor HTML widget / WordPress Custom HTML block
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Concept 3 — Interactive Fleet Map &amp; Quote Builder | Credence Tracker</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+    body {
+        margin: 0;
+        background: #fff;
+    }
+
+    .ctl {
+        --or: #ff6b15;
+        --or2: #f4831f;
+        --navy: #0f172a;
+        --yl: #f4d52c;
+        --bg: #fff7f1;
+        --slate: #f8fafc;
+        --tx: #475569;
+        --ln: #e2e8f0;
+        font-family: 'Poppins', sans-serif;
+        color: var(--tx);
+        line-height: 1.7;
+        font-size: 16px;
+    }
+
+    .ctl * {
+        box-sizing: border-box;
+    }
+
+    .ctl h1,
+    .ctl h2,
+    .ctl h3 {
+        color: var(--navy);
+        line-height: 1.25;
+        margin: 0 0 14px;
+        font-weight: 600;
+    }
+
+    .ctl h2 {
+        font-size: clamp(26px, 3.4vw, 38px);
+    }
+
+    .ctl h3 {
+        font-size: 19px;
+    }
+
+    .ctl p {
+        margin: 0 0 14px;
+    }
+
+    .ctl a {
+        text-decoration: none;
+    }
+
+    .ctl .w {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .ctl section {
+        padding: 80px 0;
+    }
+
+    .ctl .lead {
+        max-width: 720px;
+        margin-bottom: 40px;
+    }
+
+    .ctl .btn {
+        display: inline-block;
+        padding: 14px 28px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 15px;
+        transition: .2s;
+        border: 2px solid var(--or);
+        cursor: pointer;
+    }
+
+    .ctl .b1 {
+        background: var(--or);
+        color: #fff;
+    }
+
+    .ctl .b1:hover {
+        background: #e55a08;
+        border-color: #e55a08;
+    }
+
+    .ctl .b2 {
+        color: #fff;
+        border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    .ctl .b2:hover {
+        background: #fff;
+        color: var(--navy);
+        border-color: #fff;
+    }
+
+    .ctl a:focus-visible,
+    .ctl button:focus-visible,
+    .ctl summary:focus-visible {
+        outline: 3px solid var(--yl);
+        outline-offset: 2px;
+    }
+
+    /* HERO */
+    .ctl .hero {
+        background: linear-gradient(135deg, #0b1324 0%, #16233d 100%);
+        color: #cbd5e1;
+        padding: 88px 0;
+    }
+
+    .ctl .hero .w {
+        display: grid;
+        grid-template-columns: 1.08fr .92fr;
+        gap: 48px;
+        align-items: center;
+    }
+
+    .ctl .hero h1 {
+        color: #fff;
+        font-size: clamp(30px, 4.3vw, 50px);
+        font-weight: 700;
+    }
+
+    .ctl .hero .sub {
+        font-size: 18px;
+        color: #fff;
+        font-weight: 500;
+    }
+
+    .ctl .hero .acts {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-top: 24px;
+    }
+
+    .ctl .hero-glass {
+        position: relative;
+        border-radius: 18px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    .ctl .hero-glass img {
+        width: 100%;
+        height: 360px;
+        object-fit: cover;
+        display: block;
+    }
+
+    .ctl .glass-bar {
+        position: absolute;
+        left: 14px;
+        right: 14px;
+        bottom: 14px;
+        background: rgba(15, 23, 42, 0.84);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 12px;
+        padding: 12px 16px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        font-size: 12px;
+        color: #cbd5e1;
+    }
+
+    .ctl .glass-bar b {
+        display: block;
+        color: #fff;
+        font-size: 13px;
+    }
+
+    .ctl .glass-bar i {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        margin-right: 5px;
+    }
+
+    /* INTERACTIVE FLEET MAP SECTION */
+    .ctl .map-sec {
+        background: var(--slate);
+    }
+
+    .ctl .split {
+        display: grid;
+        grid-template-columns: 1.08fr .92fr;
+        gap: 44px;
+        align-items: center;
+    }
+
+    .ctl .dash-wrap {
+        background: var(--navy);
+        border-radius: 18px;
+        padding: 16px;
+        box-shadow: 0 22px 50px rgba(15, 23, 42, 0.22);
+        border: 1px solid #243249;
+    }
+
+    .ctl .veh-tabs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin-bottom: 12px;
+    }
+
+    .ctl .veh-btn {
+        background: #162033;
+        border: 1px solid #263552;
+        color: #cbd5e1;
+        border-radius: 10px;
+        padding: 10px 12px;
+        text-align: left;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 12.5px;
+        transition: .2s;
+    }
+
+    .ctl .veh-btn b {
+        display: block;
+        color: #fff;
+        font-size: 13px;
+    }
+
+    .ctl .veh-btn.active {
+        background: var(--or);
+        border-color: var(--or);
+        color: #fff;
+    }
+
+    .ctl .veh-btn:hover:not(.active) {
+        border-color: var(--or);
+    }
+
+    .ctl .dash-wrap svg {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 10px;
+    }
+
+    .ctl .telemetry-readout {
+        margin-top: 12px;
+        background: #162033;
+        border: 1px solid #263552;
+        border-radius: 10px;
+        padding: 12px 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        color: #cbd5e1;
+        font-size: 13px;
+    }
+
+    .ctl .telemetry-readout b {
+        color: #fff;
+        font-size: 14px;
+    }
+
+    .ctl .status-pill {
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 11.5px;
+        font-weight: 600;
+        background: rgba(34, 197, 94, 0.2);
+        color: #4ade80;
+    }
+
+    .ctl .status-pill.idle {
+        background: rgba(244, 213, 44, 0.2);
+        color: var(--yl);
+    }
+
+    .ctl .status-pill.alert {
+        background: rgba(255, 107, 21, 0.22);
+        color: #ff8e4d;
+    }
+
+    /* GRIDS & CARDS */
+    .ctl .grid {
+        display: grid;
+        gap: 20px;
+    }
+
+    .ctl .g2 { grid-template-columns: repeat(2, 1fr); }
+    .ctl .g3 { grid-template-columns: repeat(3, 1fr); }
+    .ctl .g4 { grid-template-columns: repeat(4, 1fr); }
+
+    .ctl .card {
+        background: #fff;
+        border: 1px solid var(--ln);
+        border-radius: 14px;
+        padding: 24px;
+    }
+
+    .ctl .alt {
+        background: var(--bg);
+    }
+
+    .ctl .pain {
+        border-left: 4px solid var(--or);
+    }
+
+    .ctl .pain h3 { font-size: 17px; margin-bottom: 6px; }
+    .ctl .pain p { margin: 0; font-size: 14.5px; }
+
+    .ctl .sol .ic {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background: #fff1e8;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 14px;
+    }
+
+    .ctl .sol .ic svg {
+        width: 24px;
+        height: 24px;
+        stroke: var(--or);
+    }
+
+    .ctl ul.t {
+        list-style: none;
+        margin: 12px 0 0;
+        padding: 0;
+    }
+
+    .ctl ul.t li {
+        position: relative;
+        padding-left: 24px;
+        margin-bottom: 8px;
+        font-size: 14.5px;
+    }
+
+    .ctl ul.t li:before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 8px;
+        width: 11px;
+        height: 6px;
+        border-left: 2.5px solid var(--or);
+        border-bottom: 2.5px solid var(--or);
+        transform: rotate(-45deg);
+    }
+
+    .ctl .feat {
+        border-top: 4px solid var(--or);
+    }
+
+    .ctl .feat p { margin: 0; font-size: 14.5px; }
+
+    /* INDUSTRIES */
+    .ctl .ind {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+    }
+
+    .ctl .ind div {
+        background: #fff;
+        border: 1px solid var(--ln);
+        border-radius: 12px;
+        padding: 16px 18px;
+    }
+
+    .ctl .ind b {
+        display: block;
+        color: var(--navy);
+        font-size: 15px;
+        font-weight: 600;
+        margin-bottom: 3px;
+    }
+
+    .ctl .ind span {
+        font-size: 13.5px;
+        line-height: 1.5;
+        display: block;
+    }
+
+    /* INTERACTIVE FLEET SETUP / DEVICE RECOMMENDER */
+    .ctl .builder {
+        background: var(--navy);
+        color: #cbd5e1;
+        border-radius: 18px;
+        padding: 32px;
+        margin-bottom: 30px;
+        display: grid;
+        grid-template-columns: 1.15fr .85fr;
+        gap: 28px;
+        align-items: center;
+    }
+
+    .ctl .builder h3 {
+        color: #fff;
+        margin-bottom: 6px;
+    }
+
+    .ctl .opt-group {
+        margin-top: 16px;
+    }
+
+    .ctl .opt-label {
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #94a3b8;
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    .ctl .pill-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .ctl .q-pill {
+        background: #162033;
+        border: 1px solid #2a3b59;
+        color: #cbd5e1;
+        padding: 8px 14px;
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+    .ctl .q-pill.active {
+        background: var(--or);
+        border-color: var(--or);
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .ctl .rec-box {
+        background: #162033;
+        border: 1px solid #2a3b59;
+        border-radius: 14px;
+        padding: 24px;
+    }
+
+    .ctl .rec-tag {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--yl);
+        margin-bottom: 6px;
+        display: block;
+    }
+
+    .ctl .rec-box h4 {
+        color: #fff;
+        font-size: 20px;
+        margin: 0 0 8px;
+    }
+
+    .ctl .rec-box p {
+        font-size: 14px;
+        margin: 0 0 18px;
+    }
+
+    .ctl .dev h3 {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .ctl .dev h3:before {
+        content: "";
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--yl);
+        border: 2px solid var(--or);
+        flex: none;
+    }
+
+    .ctl .dev p { font-size: 14.5px; margin-bottom: 8px; }
+
+    /* DARK BENEFITS */
+    .ctl .dark {
+        background: var(--navy);
+        color: #cbd5e1;
+    }
+
+    .ctl .dark h2,
+    .ctl .dark h3 {
+        color: #fff;
+    }
+
+    .ctl .dark .card {
+        background: #162033;
+        border-color: #243249;
+    }
+
+    .ctl .dark .card p { margin: 0; font-size: 14.5px; }
+    .ctl .dark .card h3 { font-size: 17px; color: var(--yl); }
+
+    /* 2-COLUMN STICKY FAQ */
+    .ctl .faq-split {
+        display: grid;
+        grid-template-columns: .75fr 1.25fr;
+        gap: 44px;
+        align-items: start;
+    }
+
+    .ctl .faq-side {
+        position: sticky;
+        top: 24px;
+        background: #fff;
+        border: 1px solid var(--ln);
+        border-radius: 16px;
+        padding: 28px;
+    }
+
+    .ctl details {
+        background: #fff;
+        border: 1px solid var(--ln);
+        border-radius: 12px;
+        margin-bottom: 12px;
+    }
+
+    .ctl summary {
+        cursor: pointer;
+        padding: 18px 54px 18px 22px;
+        font-weight: 600;
+        color: var(--navy);
+        list-style: none;
+        position: relative;
+        font-size: 16px;
+    }
+
+    .ctl summary::-webkit-details-marker { display: none; }
+
+    .ctl summary:after {
+        content: "+";
+        position: absolute;
+        right: 22px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 24px;
+        color: var(--or);
+        font-weight: 500;
+    }
+
+    .ctl details[open] summary:after { content: "\2212"; }
+    .ctl details[open] { border-color: var(--or); }
+
+    .ctl details p {
+        padding: 0 22px 20px;
+        margin: 0;
+        font-size: 15px;
+    }
+
+    /* CTA */
+    .ctl .cta {
+        background: linear-gradient(135deg, var(--or), var(--or2));
+        color: #fff;
+        text-align: center;
+    }
+
+    .ctl .cta h2 { color: #fff; }
+
+    .ctl .cta p {
+        max-width: 700px;
+        margin: 0 auto 26px;
+        font-size: 17px;
+    }
+
+    .ctl .cta .btn { margin: 0 6px 10px; }
+
+    .ctl .cta .b1 {
+        background: var(--navy);
+        border-color: var(--navy);
+    }
+
+    .ctl .cta .b1:hover { background: #000; }
+    .ctl .cta .b2:hover { color: var(--or); }
+
+    .ctl .tc { text-align: center; }
+    .ctl .tc .lead { margin-left: auto; margin-right: auto; }
+
+    @media(max-width:991px) {
+        .ctl section { padding: 60px 0; }
+        .ctl .hero .w,
+        .ctl .split,
+        .ctl .builder,
+        .ctl .faq-split {
+            grid-template-columns: 1fr;
+        }
+        .ctl .faq-side { position: static; }
+        .ctl .g3, .ctl .g4, .ctl .ind {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media(max-width:600px) {
+        .ctl .g2, .ctl .g3, .ctl .g4, .ctl .ind, .ctl .veh-tabs, .ctl .glass-bar {
+            grid-template-columns: 1fr;
+        }
+        .ctl .btn { width: 100%; text-align: center; }
+        .ctl .cta .btn { margin: 0 0 10px; }
+    }
+</style>
+</head>
+<body>
+
+<div class="ctl">
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="w">
+            <div>
+                <h1>GPS Tracking for Logistics Companies</h1>
+                <p class="sub">Keep your logistics fleet visible, connected and under control.</p>
+                <p>Credence Tracker provides GPS tracking solutions for logistics companies that need better visibility
+                    over their vehicles and transportation operations. With real-time vehicle tracking, route
+                    monitoring, geofencing and fleet activity insights, you can make more informed operational
+                    decisions. Whether you manage a small delivery fleet or a large logistics operation, you stay
+                    connected with your vehicles throughout their journeys.</p>
+                <div class="acts">
+                    <a class="btn b1" href="https://credencetracker.com/contact-us/">Get a Logistics Tracking Solution</a>
+                    <a class="btn b2" href="https://credencetracker.com/get-a-demo/">Request a Demo</a>
+                </div>
+            </div>
+
+            <div class="hero-glass">
+                <img src="https://credencetracker.com/wp-content/uploads/2026/11/ChatGPT-Image-Nov-5-2026-05_04_16-PM-1.png"
+                    alt="GPS fleet tracking for logistics trucks" width="600" height="440">
+                <div class="glass-bar">
+                    <div><b><i style="background:#22c55e"></i>Live GPS</b>Real-time location</div>
+                    <div><b><i style="background:#f4d52c"></i>Routes</b>Trip &amp; stop history</div>
+                    <div><b><i style="background:#ff6b15"></i>Alerts</b>Geofence boundaries</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE FLEET MAP PREVIEW -->
+    <section class="map-sec">
+        <div class="w split">
+            <div class="dash-wrap">
+                <div class="veh-tabs" role="tablist" aria-label="Select vehicle to preview on map">
+                    <button type="button" class="veh-btn active" data-veh="mh31">
+                        <b>Truck MH 31</b>Moving • Highway
+                    </button>
+                    <button type="button" class="veh-btn" data-veh="dl04">
+                        <b>Van DL 04</b>Idle • Delivery Stop
+                    </button>
+                    <button type="button" class="veh-btn" data-veh="gj01">
+                        <b>Tanker GJ 01</b>Geofence • Hub
+                    </button>
+                </div>
+
+                <svg viewBox="0 0 560 320" role="img" aria-label="Interactive fleet tracking dashboard preview">
+                    <rect width="560" height="320" fill="#0b1324" />
+                    <path d="M0 64 H560 M0 128 H560 M0 192 H560 M0 256 H560" stroke="#162033" stroke-width="1"/>
+                    <path d="M90 0 V320 M180 0 V320 M270 0 V320 M360 0 V320 M450 0 V320" stroke="#162033" stroke-width="1"/>
+                    <path d="M0 220 Q140 175 260 205 T560 135" stroke="#1e293b" stroke-width="14" fill="none" />
+                    <path d="M130 0 Q160 150 115 320" stroke="#1e293b" stroke-width="10" fill="none" />
+                    <path d="M350 0 Q380 130 430 320" stroke="#1e293b" stroke-width="10" fill="none" />
+
+                    <!-- Route 1: MH31 -->
+                    <g id="ctl-r-mh31">
+                        <path d="M70 255 Q170 205 260 195 T470 95" stroke="#ff6b15" stroke-width="5" stroke-dasharray="3 8" stroke-linecap="round" fill="none" />
+                        <circle cx="70" cy="255" r="8" fill="#f4d52c" />
+                        <circle cx="470" cy="95" r="8" fill="#22c55e" />
+                        <circle cx="260" cy="195" r="24" fill="#ff6b15" opacity=".25" />
+                        <circle cx="260" cy="195" r="11" fill="#ff6b15" stroke="#fff" stroke-width="3" />
+                    </g>
+
+                    <!-- Route 2: DL04 -->
+                    <g id="ctl-r-dl04" style="display:none">
+                        <path d="M125 45 Q150 140 135 245" stroke="#f4d52c" stroke-width="5" stroke-dasharray="3 8" stroke-linecap="round" fill="none" />
+                        <circle cx="125" cy="45" r="8" fill="#22c55e" />
+                        <circle cx="135" cy="245" r="24" fill="#f4d52c" opacity=".25" />
+                        <circle cx="135" cy="245" r="11" fill="#f4d52c" stroke="#0f172a" stroke-width="3" />
+                    </g>
+
+                    <!-- Route 3: GJ01 -->
+                    <g id="ctl-r-gj01" style="display:none">
+                        <circle cx="410" cy="210" r="52" fill="#22c55e" opacity="0.14" stroke="#22c55e" stroke-width="2" stroke-dasharray="5 5"/>
+                        <path d="M210 90 Q320 120 410 210" stroke="#22c55e" stroke-width="5" stroke-dasharray="3 8" stroke-linecap="round" fill="none" />
+                        <circle cx="410" cy="210" r="12" fill="#22c55e" stroke="#fff" stroke-width="3" />
+                    </g>
+                </svg>
+
+                <div class="telemetry-readout">
+                    <div>
+                        <b id="ctl-read-title">Truck MH 31 — Trip report</b>
+                        <div id="ctl-read-sub">Live GPS location • Distance, stops and route history</div>
+                    </div>
+                    <span id="ctl-read-pill" class="status-pill">Moving on Route</span>
+                </div>
+            </div>
+
+            <div>
+                <h2>GPS Fleet Tracking Software for Logistics Businesses</h2>
+                <p>Tracking devices provide vehicle location information, while fleet tracking software helps you access
+                    and review it in one place.</p>
+                <ul class="t">
+                    <li>Live vehicle location monitoring</li>
+                    <li>Previous route and trip history</li>
+                    <li>Geofencing and location-based alerts</li>
+                    <li>Multiple vehicle monitoring</li>
+                    <li>Fleet activity and trip reports</li>
+                    <li>Vehicle movement supervision</li>
+                </ul>
+                <p style="margin-top:14px">Whether you run a local delivery fleet or vehicles across many routes, fleet
+                    tracking software makes monitoring more organised.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAIN POINTS -->
+    <section class="alt">
+        <div class="w">
+            <div class="lead">
+                <h2>Why Do Logistics Companies Need GPS Tracking?</h2>
+                <p>Logistics operations involve vehicles, drivers, delivery schedules, warehouses and customer
+                    locations. When vehicles are spread across different routes, managing daily operations is difficult
+                    without accurate tracking information.</p>
+            </div>
+            <div class="grid g3">
+                <div class="card pain"><h3>Limited vehicle visibility</h3><p>Knowing the current location of every vehicle is hard when managing multiple deliveries and routes.</p></div>
+                <div class="card pain"><h3>Delivery delays</h3><p>Traffic, unexpected stops and route changes can affect delivery schedules.</p></div>
+                <div class="card pain"><h3>Unplanned vehicle movement</h3><p>Without monitoring, route deviations and unauthorised vehicle usage are hard to identify.</p></div>
+                <div class="card pain"><h3>Difficult fleet coordination</h3><p>Vehicles operating across different cities need continuous operational updates.</p></div>
+                <div class="card pain"><h3>Poor fleet utilisation</h3><p>It is hard to see how often vehicles are used and where operational time is lost.</p></div>
+                <div class="card pain"><h3>Limited trip information</h3><p>Without journey records, reviewing past movements and investigating delays takes extra time.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOLUTIONS -->
+    <section>
+        <div class="w">
+            <div class="lead">
+                <h2>GPS Tracking Solutions for Different Logistics Operations</h2>
+                <p>A company managing intercity trucks has different tracking needs from a business handling local
+                    deliveries or warehouse distribution. Credence Tracker supports each of them with GPS devices and
+                    fleet monitoring solutions.</p>
+            </div>
+            <div class="grid g2">
+                <div class="card sol">
+                    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+                    <h3>Truck and Long-Distance Fleet Tracking</h3>
+                    <p>Monitor vehicles travelling between cities, states, warehouses and distribution centres.</p>
+                    <ul class="t">
+                        <li>Monitor truck locations during transportation</li>
+                        <li>Review vehicle routes and previous trips</li>
+                        <li>Identify unexpected stops and route deviations</li>
+                        <li>Improve coordination between managers and drivers</li>
+                    </ul>
+                </div>
+                <div class="card sol">
+                    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11v14H5z"/><path d="M14 9h4l4 4v4h-8V9z"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></div>
+                    <h3>Delivery Vehicle Tracking</h3>
+                    <p>Last-mile delivery needs vehicles to reach many customer locations on schedule.</p>
+                    <ul class="t">
+                        <li>Monitor delivery vehicle locations</li>
+                        <li>Check movement throughout delivery routes</li>
+                        <li>Review completed and previous trips</li>
+                        <li>Identify unnecessary stops and route changes</li>
+                    </ul>
+                </div>
+                <div class="card sol">
+                    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+                    <h3>Warehouse and Distribution Fleet Tracking</h3>
+                    <p>Keep transportation and distribution activities coordinated between facilities and customers.</p>
+                    <ul class="t">
+                        <li>Monitor vehicles moving between facilities</li>
+                        <li>Review transportation routes</li>
+                        <li>Check movement during loading and delivery</li>
+                        <li>Identify operational delays</li>
+                    </ul>
+                </div>
+                <div class="card sol">
+                    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 6.9 8 11.7z"/></svg></div>
+                    <h3>Multi-City Logistics Fleet Tracking</h3>
+                    <p>View vehicle locations, review journeys and coordinate activities across cities without depending only on manual driver updates.</p>
+                    <ul class="t">
+                        <li>Regional distribution</li>
+                        <li>Interstate transportation</li>
+                        <li>Large delivery networks</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="alt">
+        <div class="w">
+            <div class="lead">
+                <h2>How Does a GPS Tracking System Help Logistics Companies?</h2>
+                <p>Installed tracking devices send location information to a tracking platform. Depending on the device
+                    and software setup, fleet managers get these monitoring and reporting capabilities.</p>
+            </div>
+            <div class="grid g3">
+                <div class="card feat"><h3>Real-Time Vehicle Tracking</h3><p>Know where your vehicles are while they are on the road, with live GPS location.</p></div>
+                <div class="card feat"><h3>Route History and Trip Monitoring</h3><p>Review previous journeys and investigate unexpected delays or route changes.</p></div>
+                <div class="card feat"><h3>Geofencing and Location Alerts</h3><p>Draw virtual boundaries around warehouses and delivery points and get alerts when vehicles enter or leave, where supported.</p></div>
+                <div class="card feat"><h3>Vehicle Movement Monitoring</h3><p>Spot unexpected stops or route changes and review how vehicles are used day to day.</p></div>
+                <div class="card feat"><h3>Fleet Activity Reports</h3><p>Review vehicle usage, travel history and operational activity.</p></div>
+                <div class="card feat"><h3>Centralised Fleet Visibility</h3><p>Monitor many vehicles in one platform instead of relying only on driver updates.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INDUSTRIES -->
+    <section>
+        <div class="w">
+            <div class="lead tc">
+                <h2>Which Logistics Businesses Can Use GPS Tracking?</h2>
+                <p>GPS tracking is useful for businesses involved in goods transportation, delivery and distribution.</p>
+            </div>
+            <div class="ind">
+                <div><b>Logistics Companies</b><span>Monitor transportation vehicles and manage fleet movement.</span></div>
+                <div><b>Transport Companies</b><span>Track commercial vehicles travelling between cities.</span></div>
+                <div><b>Courier Companies</b><span>Monitor delivery vehicles across different routes.</span></div>
+                <div><b>E-commerce Logistics</b><span>Keep visibility over product distribution and deliveries.</span></div>
+                <div><b>3PL Providers</b><span>Monitor vehicles in transportation and distribution.</span></div>
+                <div><b>Freight Forwarding</b><span>Improve visibility over vehicles in freight movement.</span></div>
+                <div><b>Warehouse and Distribution</b><span>Monitor vehicles between warehouses and delivery points.</span></div>
+                <div><b>FMCG Distribution</b><span>Track vehicles supplying retailers and distributors.</span></div>
+                <div><b>Manufacturing</b><span>Monitor raw material and finished goods transport.</span></div>
+                <div><b>Cold Chain Logistics</b><span>Track vehicles carrying temperature-sensitive goods.</span></div>
+                <div><b>Fuel Transportation</b><span>Monitor tanker movement and routes.</span></div>
+                <div><b>Construction Material</b><span>Track cement, steel and sand transport.</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE DEVICE BUILDER + DEVICES -->
+    <section class="alt">
+        <div class="w">
+            <div class="lead">
+                <h2>Choose the Right GPS Tracking Device for Your Logistics Fleet</h2>
+                <p>Different vehicles need different devices, depending on usage, installation and monitoring needs.</p>
+            </div>
+
+            <div class="builder">
+                <div>
+                    <h3>Quick Fleet Device Finder</h3>
+                    <p style="margin:0;font-size:14.5px">Select your fleet size and primary vehicle type to see a suitable tracker option.</p>
+
+                    <div class="opt-group">
+                        <span class="opt-label">1. Fleet Size</span>
+                        <div class="pill-row" id="ctl-size-row">
+                            <button type="button" class="q-pill active" data-size="1-10 vehicles">1–10 Vehicles</button>
+                            <button type="button" class="q-pill" data-size="11-50 vehicles">11–50 Vehicles</button>
+                            <button type="button" class="q-pill" data-size="50+ vehicles">50+ Vehicles</button>
+                        </div>
+                    </div>
+
+                    <div class="opt-group">
+                        <span class="opt-label">2. Primary Vehicle / Asset Type</span>
+                        <div class="pill-row" id="ctl-type-row">
+                            <button type="button" class="q-pill active" data-rec="wired">Trucks &amp; Commercial Vans</button>
+                            <button type="button" class="q-pill" data-rec="ais140">Regulated / AIS-140</button>
+                            <button type="button" class="q-pill" data-rec="magnetic">Assets &amp; Containers</button>
+                            <button type="button" class="q-pill" data-rec="obd">OBD Plug-In Vans</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rec-box">
+                    <span class="rec-tag">Recommended Option</span>
+                    <h4 id="ctl-rec-title">Wired GPS Trackers</h4>
+                    <p id="ctl-rec-desc">Fixed installation with a continuous connection to the vehicle's electrical system—suited to trucks and delivery vans (1-10 vehicles).</p>
+                    <a class="btn b1" href="https://credencetracker.com/get-a-demo/">Request Quotation</a>
+                </div>
+            </div>
+
+            <div class="grid g4">
+                <div class="card dev">
+                    <h3>Wired GPS Trackers</h3>
+                    <p>Fixed installation with a continuous connection to the vehicle's electrical system.</p>
+                    <p>Suited to trucks, commercial vehicles and delivery vans.</p>
+                </div>
+                <div class="card dev">
+                    <h3>AIS 140 GPS Trackers</h3>
+                    <p>Relevant for applicable regulated commercial transportation requirements.</p>
+                    <p>Includes panic button functionality where the certified configuration supports it.</p>
+                </div>
+                <div class="card dev">
+                    <h3>Magnetic GPS Trackers</h3>
+                    <p>Portable installation for selected assets and equipment.</p>
+                    <p>Depends on battery capacity, installation conditions and tracking needs.</p>
+                </div>
+                <div class="card dev">
+                    <h3>OBD GPS Trackers</h3>
+                    <p>Plug into a compatible vehicle's OBD port for a simple installation.</p>
+                    <p>Check device compatibility before installation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENEFITS -->
+    <section class="dark">
+        <div class="w">
+            <div class="lead">
+                <h2>Benefits of GPS Tracking for Logistics Operations</h2>
+                <p>Credence Tracker helps logistics businesses choose tracking solutions that match their fleet size,
+                    vehicle categories and monitoring needs.</p>
+            </div>
+            <div class="grid g3">
+                <div class="card"><h3>Better Visibility Across Your Fleet</h3><p>Know where connected vehicles are operating across routes and locations.</p></div>
+                <div class="card"><h3>Improved Route Monitoring</h3><p>Review journeys and identify route deviations or unexpected stops.</p></div>
+                <div class="card"><h3>More Organised Deliveries</h3><p>Location updates and trip information help teams coordinate vehicle movements.</p></div>
+                <div class="card"><h3>Better Vehicle Utilisation</h3><p>See how vehicles are used and improve allocation across the fleet.</p></div>
+                <div class="card"><h3>Improved Operational Supervision</h3><p>Monitor many vehicles in one platform and reduce manual location updates.</p></div>
+                <div class="card"><h3>More Informed Fleet Decisions</h3><p>Use location data, trip records and reports to plan operations better.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2-COLUMN STICKY FAQ -->
+    <section class="alt">
+        <div class="w faq-split">
+            <div class="faq-side">
+                <h2>Frequently Asked Questions</h2>
+                <p>Common questions about GPS tracking for logistics companies, interstate routes and device setup.</p>
+                <a class="btn b1" href="https://credencetracker.com/contact-us/">Ask Our Team</a>
+            </div>
+            <div>
+                <details open>
+                    <summary>Can I check where my delivery trucks are without calling the drivers?</summary>
+                    <p>Yes. With GPS trackers installed, authorised users can view vehicle locations through the tracking platform, without relying on phone calls or manual updates from drivers.</p>
+                </details>
+                <details>
+                    <summary>Can GPS tracking help me find out why a delivery vehicle is delayed?</summary>
+                    <p>It helps you review locations, routes and movement history, depending on the software features. That can reveal unexpected stops, route changes or delays. It does not automatically identify the exact reason for every delay.</p>
+                </details>
+                <details>
+                    <summary>Can I monitor all my trucks and delivery vehicles from my office?</summary>
+                    <p>Yes. A compatible fleet tracking platform lets authorised users monitor multiple connected vehicles from one dashboard, without contacting each driver.</p>
+                </details>
+                <details>
+                    <summary>Can I know if a driver takes a different route or makes an unnecessary stop?</summary>
+                    <p>You can review the actual route taken and spot unexpected stops through movement records. If the software supports geofencing and location alerts, you can also set alerts for selected locations or areas.</p>
+                </details>
+                <details>
+                    <summary>Can I track my logistics vehicles between different states?</summary>
+                    <p>Yes. Devices with supported mobile network connectivity can send location data during interstate transportation. Availability depends on network coverage, device compatibility and operating conditions along the route.</p>
+                </details>
+                <details>
+                    <summary>What happens if a GPS tracker loses network connectivity?</summary>
+                    <p>In poor coverage areas the platform may temporarily stop receiving fresh updates. Whether the device stores data and sends it later depends on its hardware and configuration, so check offline storage before choosing a tracker for long-distance fleets.</p>
+                </details>
+                <details>
+                    <summary>Can I check whether my trucks are used after working hours?</summary>
+                    <p>You can review movement and trip history to understand when vehicles operate. Depending on the platform, you may also set alerts for movement outside selected working hours or designated areas.</p>
+                </details>
+                <details>
+                    <summary>Can GPS tracking help manage vehicles from multiple warehouses or branches?</summary>
+                    <p>Yes. A centralised platform lets you monitor vehicles across warehouses, distribution centres and branches. Geofencing, if supported, can track vehicle entry and exit around selected facilities.</p>
+                </details>
+                <details>
+                    <summary>Can GPS tracking be installed in my existing vehicles?</summary>
+                    <p>In many cases, yes. The right device depends on the vehicle type, power connection, installation requirements and features needed. Credence Tracker can help you identify suitable options for your fleet.</p>
+                </details>
+                <details>
+                    <summary>How much does GPS tracking cost, and what do you need for a quotation?</summary>
+                    <p>Cost depends on the number of vehicles, device type, installation, connectivity and software features. Share your fleet size, vehicle types, operating locations and required features to receive a suitable quotation.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="w">
+            <h2>Get the Right GPS Tracking Solution for Your Logistics Fleet</h2>
+            <p>Whether you manage trucks, delivery vans, commercial vehicles or a multi-city fleet, better visibility
+                makes daily operations easier to supervise. Tell us about your fleet and the Credence Tracker team will
+                help you identify suitable GPS devices and tracking solutions.</p>
+            <a class="btn b1" href="https://credencetracker.com/get-a-demo/">Request a Quote</a>
+            <a class="btn b2" href="https://credencetracker.com/contact-us/">Talk to Our Team</a>
+        </div>
+    </section>
+
+</div>
+
+<script>
+(function() {
+    var mapData = {
+        mh31: {
+            title: "Truck MH 31 — Trip report",
+            sub: "Live GPS location • Distance, stops and route history",
+            pill: "Moving on Route",
+            cls: ""
+        },
+        dl04: {
+            title: "Van DL 04 — Delivery stop",
+            sub: "Last-mile movement • Stop duration & route check",
+            pill: "Idle at Stop",
+            cls: "idle"
+        },
+        gj01: {
+            title: "Tanker GJ 01 — Warehouse geofence",
+            sub: "Geofence alert • Entry & exit boundary monitoring",
+            pill: "Geofence Triggered",
+            cls: "alert"
+        }
+    };
+
+    document.querySelectorAll('.ctl .veh-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            var id = btn.getAttribute('data-veh');
+            document.querySelectorAll('.ctl .veh-btn').forEach(function(b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+
+            ['mh31', 'dl04', 'gj01'].forEach(function(k) {
+                var el = document.getElementById('ctl-r-' + k);
+                if (el) el.style.display = (k === id) ? 'block' : 'none';
+            });
+
+            var d = mapData[id];
+            document.getElementById('ctl-read-title').textContent = d.title;
+            document.getElementById('ctl-read-sub').textContent = d.sub;
+            var pill = document.getElementById('ctl-read-pill');
+            pill.textContent = d.pill;
+            pill.className = 'status-pill' + (d.cls ? ' ' + d.cls : '');
+        });
+    });
+
+    var recData = {
+        wired: {
+            title: "Wired GPS Trackers",
+            desc: "Fixed installation with a continuous connection to the vehicle's electrical system—suited to trucks and delivery vans"
+        },
+        ais140: {
+            title: "AIS 140 GPS Trackers",
+            desc: "Relevant for applicable regulated commercial transportation requirements, with panic button support where configured"
+        },
+        magnetic: {
+            title: "Magnetic GPS Trackers",
+            desc: "Portable installation for selected assets and equipment, depending on battery capacity and tracking needs"
+        },
+        obd: {
+            title: "OBD GPS Trackers",
+            desc: "Plug into a compatible vehicle's OBD port for simple installation (check compatibility before installing)"
+        }
+    };
+
+    var curSize = "1-10 vehicles";
+    var curRec = "wired";
+
+    function updateRec() {
+        var r = recData[curRec];
+        document.getElementById('ctl-rec-title').textContent = r.title;
+        document.getElementById('ctl-rec-desc').textContent = r.desc + " (" + curSize + ").";
+    }
+
+    document.querySelectorAll('#ctl-size-row .q-pill').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('#ctl-size-row .q-pill').forEach(function(b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            curSize = btn.getAttribute('data-size');
+            updateRec();
+        });
+    });
+
+    document.querySelectorAll('#ctl-type-row .q-pill').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('#ctl-type-row .q-pill').forEach(function(b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            curRec = btn.getAttribute('data-rec');
+            updateRec();
+        });
+    });
+})();
+</script>
+
+</body>
+</html>
