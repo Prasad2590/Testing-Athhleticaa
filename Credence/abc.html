@@ -1,0 +1,532 @@
+<!-- ===== OUR PRODUCTS SLIDER: ALL-IN-ONE (paste into ONE Custom HTML block) ===== -->
+<style>
+    /* ===== OUR PRODUCTS SLIDER – CSS (scoped to .cpx, no conflict with other sections) ===== */
+    .cpx {
+        --or: #ff6b15;
+        --or-d: #e55a08;
+        --nv: #0f172a;
+        --tx: #475569;
+        --ln: #e2e8f0;
+        --bg: #f8fafc;
+        --n: 4;
+        --gap: 22px;
+        font-family: 'Poppins', sans-serif;
+        color: var(--tx);
+        font-size: 16px;
+        line-height: 1.7;
+        background: linear-gradient(180deg, #fff 0%, #fff7f1 100%);
+        padding: 90px 0;
+        position: relative;
+        overflow: hidden
+    }
+
+    .cpx * {
+        box-sizing: border-box
+    }
+
+    .cpx .cpx-wrap {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 0 20px
+    }
+
+    .cpx .cpx-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 24px;
+        flex-wrap: wrap;
+        margin-bottom: 38px
+    }
+
+    .cpx .cpx-eyebrow {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: .09em;
+        text-transform: uppercase;
+        color: var(--or);
+        background: rgba(255, 107, 21, .12);
+        padding: 6px 14px;
+        border-radius: 999px;
+        margin-bottom: 14px
+    }
+
+    .cpx h2 {
+        font-size: clamp(26px, 3.4vw, 40px);
+        line-height: 1.2;
+        font-weight: 700;
+        color: var(--nv);
+        margin: 0 0 10px
+    }
+
+    .cpx .cpx-head p {
+        max-width: 620px;
+        margin: 0
+    }
+
+    .cpx .cpx-nav {
+        display: flex;
+        gap: 10px
+    }
+
+    .cpx .cpx-btn {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        border: 1.5px solid var(--ln);
+        background: #fff;
+        color: var(--nv);
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        transition: .22s
+    }
+
+    .cpx .cpx-btn:hover {
+        background: var(--or);
+        border-color: var(--or);
+        color: #fff;
+        transform: translateY(-2px)
+    }
+
+    .cpx .cpx-btn svg {
+        width: 20px;
+        height: 20px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 2.2;
+        stroke-linecap: round;
+        stroke-linejoin: round
+    }
+
+    .cpx .cpx-btn:focus-visible,
+    .cpx .cpx-link:focus-visible,
+    .cpx .cpx-dot:focus-visible {
+        outline: 3px solid var(--or);
+        outline-offset: 2px
+    }
+
+    .cpx .cpx-track {
+        display: flex;
+        gap: var(--gap);
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        padding: 8px 4px 26px;
+        margin: 0 -4px;
+        scrollbar-width: none
+    }
+
+    .cpx .cpx-track::-webkit-scrollbar {
+        display: none
+    }
+
+    .cpx .cpx-card {
+        flex: 0 0 calc((100% - var(--gap)*(var(--n) - 1))/var(--n));
+        scroll-snap-align: start;
+        background: #fff;
+        border: 1px solid var(--ln);
+        border-radius: 20px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition: transform .28s, box-shadow .28s, border-color .28s
+    }
+
+    .cpx .cpx-card:hover {
+        transform: translateY(-6px);
+        border-color: var(--or);
+        box-shadow: 0 20px 40px rgba(15, 23, 42, .1)
+    }
+
+    .cpx .cpx-img {
+        position: relative;
+        height: 210px;
+        background: radial-gradient(circle at 50% 40%, #fff 0%, #eef2f8 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 22px;
+        border-bottom: 1px solid var(--ln)
+    }
+
+    .cpx .cpx-img img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        transition: transform .35s
+    }
+
+    .cpx .cpx-card:hover .cpx-img img {
+        transform: scale(1.07)
+    }
+
+    .cpx .cpx-fallback {
+        width: 96px;
+        height: 96px;
+        border-radius: 24px;
+        background: var(--nv);
+        display: grid;
+        place-items: center
+    }
+
+    .cpx .cpx-fallback svg {
+        width: 46px;
+        height: 46px;
+        stroke: var(--or);
+        fill: none;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round
+    }
+
+    .cpx .cpx-tag {
+        position: absolute;
+        left: 14px;
+        top: 14px;
+        font-size: 11px;
+        font-weight: 600;
+        color: #fff;
+        background: var(--nv);
+        padding: 4px 11px;
+        border-radius: 999px
+    }
+
+    .cpx .cpx-body {
+        padding: 22px 22px 24px;
+        display: flex;
+        flex-direction: column;
+        flex: 1
+    }
+
+    .cpx h3 {
+        font-size: 18px;
+        line-height: 1.3;
+        font-weight: 600;
+        color: var(--nv);
+        margin: 0 0 8px
+    }
+
+    .cpx .cpx-body p {
+        font-size: 14px;
+        line-height: 1.65;
+        margin: 0 0 18px
+    }
+
+    .cpx .cpx-link {
+        margin-top: auto;
+        font-weight: 600;
+        font-size: 14px;
+        color: var(--or);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: gap .2s, color .2s
+    }
+
+    .cpx .cpx-link:hover {
+        gap: 12px;
+        color: var(--or-d)
+    }
+
+    .cpx .cpx-foot {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-top: 6px
+    }
+
+    .cpx .cpx-dots {
+        display: flex;
+        gap: 8px
+    }
+
+    .cpx .cpx-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        border: 0;
+        background: #cbd5e1;
+        cursor: pointer;
+        padding: 0;
+        transition: .25s
+    }
+
+    .cpx .cpx-dot.on {
+        width: 30px;
+        background: var(--or)
+    }
+
+    .cpx .cpx-all {
+        display: inline-block;
+        padding: 13px 28px;
+        border-radius: 10px;
+        background: var(--or);
+        color: #fff;
+        font-weight: 600;
+        font-size: 15px;
+        text-decoration: none;
+        box-shadow: 0 10px 24px rgba(255, 107, 21, .28);
+        transition: .22s
+    }
+
+    .cpx .cpx-all:hover {
+        background: var(--or-d);
+        transform: translateY(-2px)
+    }
+
+    @media(max-width:1100px) {
+        .cpx {
+            --n: 3
+        }
+    }
+
+    @media(max-width:760px) {
+        .cpx {
+            --n: 2;
+            padding: 64px 0
+        }
+
+        .cpx .cpx-img {
+            height: 180px
+        }
+    }
+
+    @media(max-width:520px) {
+        .cpx {
+            --n: 1
+        }
+
+        .cpx .cpx-nav {
+            display: none
+        }
+
+        .cpx .cpx-foot {
+            justify-content: center
+        }
+
+        .cpx .cpx-all {
+            width: 100%;
+            text-align: center
+        }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+        .cpx * {
+            transition: none !important;
+            scroll-behavior: auto !important
+        }
+    }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<section class="cpx" id="cpx-products" aria-label="Our products">
+    <div class="cpx-wrap">
+        <div class="cpx-head">
+            <div>
+                <span class="cpx-eyebrow">Our Products</span>
+                <h2>GPS Tracking Devices for Every Vehicle and Business</h2>
+                <p>From bike trackers to fleet cameras and container locks, explore the Credence Tracker range built for
+                    real-world tracking needs.</p>
+            </div>
+            <div class="cpx-nav">
+                <button type="button" class="cpx-btn cpx-prev" aria-label="Previous products"><svg viewBox="0 0 24 24">
+                        <path d="M15 5l-7 7 7 7" />
+                    </svg></button>
+                <button type="button" class="cpx-btn cpx-next" aria-label="Next products"><svg viewBox="0 0 24 24">
+                        <path d="M9 5l7 7-7 7" />
+                    </svg></button>
+            </div>
+        </div>
+        <div class="cpx-track" tabindex="0">
+            <article class="cpx-card">
+                <div class="cpx-img"><span class="cpx-tag">Commercial</span><img
+                        src="https://credencetracker.com/wp-content/uploads/2026/09/AIS140-1.webp"
+                        alt="AIS 140 GPS Tracker" loading="lazy"></div>
+                <div class="cpx-body">
+                    <h3>AIS 140 GPS Tracker</h3>
+                    <p>Certified-category tracker with panic button, geofencing and speed alerts.</p>
+                    <a class="cpx-link" href="https://shop.credencetracker.com/pages/shop-all-products">View product
+                        <span aria-hidden="true">&rarr;</span></a>
+                </div>
+            </article>
+            <article class="cpx-card">
+                <div class="cpx-img"><span class="cpx-tag">Two-Wheeler</span><img
+                        src="https://credencetracker.com/wp-content/uploads/2026/09/CR02-2.webp"
+                        alt="CR02 Bike GPS Tracker" loading="lazy"></div>
+                <div class="cpx-body">
+                    <h3>CR - 02 4G GPS Tracker</h3>
+                    <p>Compact tracker with route playback, remote engine cut-off and IP65 protection.</p>
+                    <a class="cpx-link" href="https://shop.credencetracker.com/pages/shop-all-products">View product
+                        <span aria-hidden="true">&rarr;</span></a>
+                </div>
+            </article>
+            <article class="cpx-card">
+                <div class="cpx-img"><span class="cpx-tag">Vehicles &amp; Assets</span><img
+                        src="https://credencetracker.com/wp-content/uploads/2026/09/Magnetic-Tracker.png"
+                        alt="Magnetic GPS Tracker" loading="lazy"></div>
+                <div class="cpx-body">
+                    <h3>Magnetic GPS Tracker</h3>
+                    <p>Stick-on magnetic tracker for quick placement and movement monitoring.</p>
+                    <a class="cpx-link" href="https://shop.credencetracker.com/pages/shop-all-products">View product
+                        <span aria-hidden="true">&rarr;</span></a>
+                </div>
+            </article>
+            <article class="cpx-card">
+                <div class="cpx-img"><span class="cpx-tag">Video</span><img
+                        src="https://credencetracker.com/wp-content/uploads/2026/09/CR-98-4G-Dual-Lens-AI-Dashcam.webp"
+                        alt="CR-98 4G Dual Dashcam - Non AI" loading="lazy"></div>
+                <div class="cpx-body">
+                    <h3>CR-98 4G Dual Dashcam - Non AI</h3>
+                    <p>Front and rear 1080P recording with 4G, G-sensor alerts and two-way audio.</p>
+                    <a class="cpx-link" href="https://shop.credencetracker.com/pages/shop-all-products">View product
+                        <span aria-hidden="true">&rarr;</span></a>
+                </div>
+            </article>
+            <article class="cpx-card">
+                <div class="cpx-img"><span class="cpx-tag">Video</span><img
+                        src="https://credencetracker.com/wp-content/uploads/2026/11/ai-dashcam-.png"
+                        alt="CR-98 4G Dual Dashcam - AI" loading="lazy"></div>
+                <div class="cpx-body">
+                    <h3>CR-98 4G Dual Dashcam - AI</h3>
+                    <p>Front and rear 1080P recording with 4G, G-sensor alerts and two-way audio.</p>
+                    <a class="cpx-link" href="https://shop.credencetracker.com/pages/shop-all-products">View product
+                        <span aria-hidden="true">&rarr;</span></a>
+                </div>
+            </article>
+            <article class="cpx-card">
+                <div class="cpx-img"><span class="cpx-tag">Cargo</span><img
+                        src="https://credencetracker.com/wp-content/uploads/2026/09/E-LOCK-HD.png" alt="Smart E-Lock"
+                        loading="lazy"></div>
+                <div class="cpx-body">
+                    <h3>Smart E-Lock</h3>
+                    <p>Container tracking with remote lock and unlock plus low-battery alerts.</p>
+                    <a class="cpx-link" href="https://shop.credencetracker.com/pages/shop-all-products">View product
+                        <span aria-hidden="true">&rarr;</span></a>
+                </div>
+            </article>
+            <article class="cpx-card">
+                <div class="cpx-img"><span class="cpx-tag">Personal Tracker</span><img
+                        src="https://credencetracker.com/wp-content/uploads/2026/11/2.png"
+                        alt="GPS SMART ID CARD" loading="lazy"></div>
+                <div class="cpx-body">
+                    <h3>GPS SMART ID CARD</h3>
+                    <p>Live location, route history and Real-time alerts for personal.</p>
+                    <a class="cpx-link" href="https://shop.credencetracker.com/pages/shop-all-products">View product
+                        <span aria-hidden="true">&rarr;</span></a>
+                </div>
+            </article>
+            <article class="cpx-card">
+                <div class="cpx-img"><span class="cpx-tag">Personal Tracker</span><img
+                        src="https://credencetracker.com/wp-content/uploads/2026/11/Untitled-design-12.png"
+                        alt="BAND TYPE GPS PERSONAL TRACKER" loading="lazy"></div>
+                <div class="cpx-body">
+                    <h3>BAND TYPE GPS PERSONAL TRACKER</h3>
+                    <p>Track fuel level, refills and suspicious drops across your fleet.</p>
+                    <a class="cpx-link" href="https://shop.credencetracker.com/pages/shop-all-products">View product
+                        <span aria-hidden="true">&rarr;</span></a>
+                </div>
+            </article>
+            <article class="cpx-card">
+                <div class="cpx-img"><span class="cpx-tag">Tracking Device</span><img
+                        src="https://credencetracker.com/wp-content/uploads/2026/11/Untitled-design-13.png"
+                        alt="Mini HB Tag – Smart Item Finder" loading="lazy"></div>
+                <div class="cpx-body">
+                    <h3>Mini HB Tag – Smart Item Finder</h3>
+                    <p>Pocket-size tracker for family members, elders and valuables.</p>
+                    <a class="cpx-link" href="https://shop.credencetracker.com/pages/shop-all-products">View product
+                        <span aria-hidden="true">&rarr;</span></a>
+                </div>
+            </article>
+            <article class="cpx-card">
+                <div class="cpx-img"><span class="cpx-tag">Pet Tracker</span><img
+                        src="https://credencetracker.com/wp-content/uploads/2026/11/HB_Tag_Pet_Tracker_368x368.png"
+                        alt="Pet GPS Tracker" loading="lazy"></div>
+                <div class="cpx-body">
+                    <h3>Pet GPS Tracker</h3>
+                    <p>Lightweight collar tracker with safe-zone alerts and live location.</p>
+                    <a class="cpx-link" href="https://shop.credencetracker.com/pages/shop-all-products">View product
+                        <span aria-hidden="true">&rarr;</span></a>
+                </div>
+            </article>
+        </div>
+        <div class="cpx-foot">
+            <div class="cpx-dots" role="tablist" aria-label="Slider pages"></div>
+            <a class="cpx-all" href="https://shop.credencetracker.com/pages/shop-all-products">View All Products</a>
+        </div>
+    </div>
+</section>
+<script>
+    /* ===== OUR PRODUCTS SLIDER – JS (vanilla, no library) ===== */
+    (function () {
+        var root = document.getElementById('cpx-products'); if (!root) return;
+        var track = root.querySelector('.cpx-track'),
+            cards = root.querySelectorAll('.cpx-card'),
+            prev = root.querySelector('.cpx-prev'),
+            next = root.querySelector('.cpx-next'),
+            dotsBox = root.querySelector('.cpx-dots'),
+            timer = null, dots = [], cur = 0;
+
+        function step() {
+            if (cards.length > 1) return cards[1].offsetLeft - cards[0].offsetLeft;
+            return cards[0].offsetWidth + 22;
+        }
+        function perView() { return Math.max(1, Math.round((track.clientWidth + 22) / step())); }
+        function pages() { return Math.max(1, Math.ceil(cards.length / perView())); }
+        function maxScroll() { return Math.max(0, track.scrollWidth - track.clientWidth); }
+        function atEnd() { return track.scrollLeft >= maxScroll() - 4; }
+
+        function goToPage(idx) {
+            var total = pages();
+            cur = ((idx % total) + total) % total;
+            var left = (cur === total - 1) ? maxScroll() : Math.min(cur * perView() * step(), maxScroll());
+            track.scrollTo({ left: left, behavior: 'smooth' });
+            dots.forEach(function (d, i) { d.classList.toggle('on', i === cur); });
+        }
+
+        function buildDots() {
+            dotsBox.innerHTML = ''; dots = [];
+            for (var i = 0; i < pages(); i++) {
+                (function (i) {
+                    var b = document.createElement('button');
+                    b.type = 'button'; b.className = 'cpx-dot'; b.setAttribute('aria-label', 'Go to page ' + (i + 1));
+                    b.addEventListener('click', function () { goToPage(i); restart(); });
+                    dotsBox.appendChild(b); dots.push(b);
+                })(i);
+            }
+            mark();
+        }
+        function mark() {
+            var total = pages();
+            var idx = atEnd() ? total - 1 : Math.min(total - 1, Math.round(track.scrollLeft / (perView() * step())));
+            cur = idx;
+            dots.forEach(function (d, i) { d.classList.toggle('on', i === idx); });
+        }
+        function go(dir) { goToPage(cur + dir); }
+        function start() {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            stop();
+            timer = setInterval(function () { go(1); }, 4500);
+        }
+        function stop() { if (timer) { clearInterval(timer); timer = null; } }
+        function restart() { stop(); start(); }
+
+        prev.addEventListener('click', function (e) { e.preventDefault(); go(-1); restart(); });
+        next.addEventListener('click', function (e) { e.preventDefault(); go(1); restart(); });
+        track.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+        root.addEventListener('mouseenter', stop);
+        root.addEventListener('mouseleave', start);
+        root.addEventListener('focusin', stop);
+        root.addEventListener('focusout', start);
+        track.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowRight') { e.preventDefault(); go(1); restart(); }
+            else if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); restart(); }
+        });
+        window.addEventListener('resize', buildDots);
+        buildDots(); start();
+    })();
+</script>

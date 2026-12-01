@@ -1,926 +1,350 @@
-<!DOCTYPE html>
-<html lang="en">
+<style>
+    /* --- CSS Styles --- */
+    :root {
+        --section-bg: #0d1117;
+        --stat-box-bg: #1e293b;
+        --text-light: #ffffff !important;
+        --text-dim: #9ca3af;
+        --brand-accent: #f97316;
+        --tag-bg: #ffedd5;
+        --border-line: #334155;
+    }
 
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>GPS Tracker in Nagpur | Credence Tracker</title>
-    <meta name="description"
-        content="GPS vehicle, school bus, bike and pet trackers in Nagpur with local installation and support from Credence Tracker.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap"
-        rel="stylesheet">
-    <style>
-        /* ===== Theme tokens: change colors / fonts / sizes here only ===== */
-        .ct-nagpur {
-            --navy: #0D1B2E;
-            --orange: #F26B1D;
-            --orange-d: #D9570F;
-            --ink: #14233A;
-            --text: #52627A;
-            --bg: #F5F7FB;
-            --card: #FFFFFF;
-            --line: #E3E8F0;
-            --font-h: 'Sora', 'Segoe UI', sans-serif;
-            --font-b: 'Inter', 'Segoe UI', sans-serif;
-            --h1: clamp(2.1rem, 4.6vw, 3.6rem);
-            --h2: clamp(1.65rem, 3vw, 2.4rem);
-            --h3: 1.2rem;
-            --p: 1.0625rem;
-            --small: .9rem;
-            font-family: var(--font-b);
-            color: var(--text);
-            font-size: var(--p);
-            line-height: 1.7;
-            background: #fff;
-        }
+    /* Tag/Badge */
+    .tracker-tag {
+        display: inline-flex;
+        align-items: center;
+        background-color: var(--tag-bg);
+        padding: 8px 16px;
+        border-radius: 50px;
+        margin-bottom: 30px;
+    }
 
-        .ct-nagpur * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0
-        }
+    .tracker-tag img {
+        height: 20px;
+        width: 20px;
+        margin-right: 10px;
+    }
 
-        .ct-nagpur h1,
-        .ct-nagpur h2,
-        .ct-nagpur h3 {
-            font-family: var(--font-h);
-            color: var(--ink);
-            line-height: 1.15;
-            letter-spacing: -.02em
-        }
+    .tracker-tag span {
+        color: var(--brand-accent);
+        font-weight: 700;
+        font-size: 14px;
+        letter-spacing: 0.5px;
+    }
 
-        .ct-nagpur h1 {
-            font-size: var(--h1);
-            font-weight: 800
-        }
+    .heading {
+        font-size: 42px;
+        font-weight: 800;
+        color: #000;
+        margin: 0 0 50px 0;
+        letter-spacing: -0.5px;
+    }
 
-        .ct-nagpur h2 {
-            font-size: var(--h2);
-            font-weight: 700
-        }
+    .heading .highlight {
+        color: var(--ps-orange);
+    }
 
-        .ct-nagpur h3 {
-            font-size: var(--h3);
-            font-weight: 600;
-            letter-spacing: -.01em
-        }
+    .tracker-wrapper {
+        background-color: var(--section-bg);
+        color: var(--text-light);
+        font-family: system-ui, -apple-system, sans-serif;
+        padding: 60px 20px;
+        box-sizing: border-box;
+    }
 
-        .ct-nagpur p {
-            max-width: 62ch
-        }
+    .tracker-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
 
-        .ct-nagpur a {
-            color: inherit;
-            text-decoration: none
-        }
+    /* Top Section: Split Layout */
+    .tracker-hero {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 50px;
+        margin-bottom: 50px;
+        align-items: center;
+    }
 
-        .ct-nagpur .wrap {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 24px
-        }
+    .tracker-content {
+        flex: 1;
+        min-width: 300px;
+    }
 
-        .ct-nagpur section {
-            padding: 88px 0
-        }
+    .tracker-media {
+        flex: 1;
+        min-width: 300px;
+        display: flex;
+        justify-content: flex-end;
+        margin: 0;
+        /* Reset figure margin */
+    }
 
-        .ct-nagpur .badge {
-            display: inline-block;
-            background: rgba(242, 107, 29, .12);
-            color: var(--orange-d);
-            font-weight: 600;
-            font-size: var(--small);
-            padding: 6px 14px;
-            border-radius: 999px;
-            margin-bottom: 18px
-        }
+    .tracker-media img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        background-color: var(--stat-box-bg);
+    }
 
-        .ct-nagpur .head {
-            margin-bottom: 48px
-        }
+    /* Tag/Badge */
+    .tracker-tag {
+        display: inline-flex;
+        align-items: center;
+        background-color: var(--tag-bg);
+        padding: 8px 16px;
+        border-radius: 50px;
+        margin-bottom: 30px;
+    }
 
-        .ct-nagpur .head p {
-            margin-top: 14px
-        }
+    .tracker-tag img {
+        height: 20px;
+        width: 20px;
+        margin-right: 10px;
+    }
 
-        .ct-nagpur .btn {
-            display: inline-block;
-            font-weight: 600;
-            font-size: 1rem;
-            padding: 14px 28px;
-            border-radius: 10px;
-            transition: background .2s;
-            cursor: pointer;
-            border: 0;
-            font-family: var(--font-b)
-        }
+    .tracker-tag span {
+        color: var(--brand-accent);
+        font-weight: 700;
+        font-size: 14px;
+        letter-spacing: 0.5px;
+    }
 
-        .ct-nagpur .btn-primary {
-            background: var(--orange);
-            color: #fff
-        }
+    /* List Items */
+    .tracker-features {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+    }
 
-        .ct-nagpur .btn-primary:hover {
-            background: var(--orange-d)
-        }
+    .feature-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 15px;
+    }
 
-        .ct-nagpur .btn-ghost {
-            border: 1.5px solid rgba(255, 255, 255, .35);
-            color: #fff
-        }
+    .feature-icon {
+        color: var(--brand-accent);
+        flex-shrink: 0;
+        width: 24px;
+        height: 24px;
+        margin-top: 2px;
+    }
 
-        .ct-nagpur .btn-ghost:hover {
-            background: rgba(255, 255, 255, .1)
-        }
+    .feature-desc h4 {
+        margin: 0 0 5px 0;
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--text-light);
+    }
 
-        .ct-nagpur a:focus-visible,
-        .ct-nagpur button:focus-visible,
-        .ct-nagpur input:focus-visible,
-        .ct-nagpur select:focus-visible {
-            outline: 3px solid var(--orange);
-            outline-offset: 2px
-        }
+    .feature-desc p {
+        margin: 0;
+        font-size: 14px;
+        color: var(--text-dim);
+        line-height: 1.5;
+    }
 
-        .ct-nagpur .hero {
-            background: radial-gradient(900px 500px at 85% 10%, #1E3A6B 0, transparent 60%), var(--navy);
-            color: #C5D0E2;
-            padding: 96px 0 104px
-        }
+    /* Divider */
+    hr.tracker-separator {
+        height: 1px;
+        background-color: var(--border-line) !important;
+        margin: 0 0 50px 0 !important;
+        border: none;
+    }
 
-        .ct-nagpur .hero h1 {
-            color: #fff
-        }
+    /* Bottom Section: Counters */
+    .tracker-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+    }
 
-        .ct-nagpur .hero .grid {
-            display: grid;
-            grid-template-columns: 1.05fr .95fr;
-            gap: 56px;
-            align-items: center
-        }
+    /* Distinct Card Background and Text Setup */
+    .stat-box {
+        background-color: var(--stat-box-bg);
+        color: var(--text-light);
+        /* Explicitly applying text color to the card */
+        border-radius: 12px;
+        padding: 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: relative;
+    }
 
-        .ct-nagpur .hero p.lead {
-            margin: 22px 0 32px;
-            font-size: 1.15rem
-        }
+    .stat-details {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
 
-        .ct-nagpur .hero .cta {
-            display: flex;
-            gap: 14px;
-            flex-wrap: wrap
-        }
+    .stat-value {
+        font-size: 42px;
+        font-weight: 700;
+        margin: 0;
+        color: var(--text-light);
+    }
 
-        .ct-nagpur .hero .proof {
-            display: flex;
-            gap: 32px;
-            margin-top: 40px;
-            flex-wrap: wrap
-        }
+    .stat-title {
+        font-size: 12px;
+        color: var(--text-dim);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-weight: 600;
+    }
 
-        .ct-nagpur .hero .proof b {
-            display: block;
-            font-family: var(--font-h);
-            font-size: 1.7rem;
-            color: #fff
-        }
+    .stat-indicator {
+        width: 30px;
+        height: 3px;
+        background-color: var(--brand-accent);
+        border-radius: 2px;
+    }
 
-        .ct-nagpur .hero .proof span {
-            font-size: var(--small)
-        }
-
-        .ct-nagpur .scene {
-            position: relative;
-            aspect-ratio: 1/1.02;
-            max-width: 520px;
-            margin-left: auto;
-            width: 100%
-        }
-
-        .ct-nagpur .phone {
-            position: absolute;
-            right: 0;
-            top: 0;
-            width: 62%;
-            aspect-ratio: 9/18.5;
-            background: #0A1424;
-            border: 6px solid #25324A;
-            border-radius: 34px;
-            box-shadow: 0 30px 60px rgba(0, 0, 0, .45);
-            overflow: hidden
-        }
-
-        .ct-nagpur .phone svg {
-            width: 100%;
-            height: 100%;
-            display: block
-        }
-
-        .ct-nagpur .device {
-            position: absolute;
-            left: 0;
-            bottom: 6%;
-            width: 50%;
-            background: #fff;
-            border-radius: 22px;
-            padding: 18px;
-            box-shadow: 0 24px 50px rgba(0, 0, 0, .4)
-        }
-
-        .ct-nagpur .device svg {
-            width: 100%;
-            display: block
-        }
-
-        .ct-nagpur .device small {
-            display: block;
-            text-align: center;
-            color: var(--ink);
-            font-weight: 600;
-            font-size: .8rem;
-            margin-top: 8px
-        }
-
-        .ct-nagpur .live {
-            position: absolute;
-            left: 6%;
-            top: 8%;
-            background: #fff;
-            color: var(--ink);
-            border-radius: 14px;
-            padding: 12px 16px;
-            font-size: .85rem;
-            font-weight: 600;
-            box-shadow: 0 16px 36px rgba(0, 0, 0, .3)
-        }
-
-        .ct-nagpur .live i {
-            display: inline-block;
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            background: #1DB954;
-            margin-right: 8px;
-            animation: ctp 1.8s infinite
-        }
-
-        @keyframes ctp {
-            0% {
-                box-shadow: 0 0 0 0 rgba(29, 185, 84, .6)
-            }
-
-            100% {
-                box-shadow: 0 0 0 10px rgba(29, 185, 84, 0)
-            }
-        }
-
-        .ct-nagpur .products {
-            background: var(--bg)
-        }
-
-        .ct-nagpur .pgrid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 22px
-        }
-
-        .ct-nagpur .pcard {
-            background: var(--card);
-            border: 1px solid var(--line);
-            border-radius: 18px;
-            overflow: hidden;
-            display: flex;
+    @media (max-width: 768px) {
+        .tracker-hero {
             flex-direction: column;
-            transition: transform .25s, box-shadow .25s
         }
 
-        .ct-nagpur .pcard:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 18px 36px rgba(13, 27, 46, .1)
+        .tracker-media {
+            justify-content: center;
+            width: 100%;
         }
+    }
+</style>
+<div id="pe-why-choose-root" class="pe-why-wrapper">
+    <div class="pe-why-container">
+        <div class="pe-why-grid">
+            <div class="pe-why-visual">
+                <div class="pe-image-wrap">
+                    <div class="pe-image-backdrop"></div>
+                    <img src="https://credencetracker.com/wp-content/uploads/2026/08/ChatGPT-Image-Aug-19-2026-11_57_19-AM.png"
+                        alt="Family using the Credence Tracker app">
 
-        .ct-nagpur .pimg {
-            background: linear-gradient(160deg, #EAF0FA, #DCE6F5);
-            padding: 28px;
-            display: grid;
-            place-items: center;
-            height: 190px
-        }
-
-        .ct-nagpur .pimg svg {
-            height: 100%;
-            width: auto
-        }
-
-        .ct-nagpur .pbody {
-            padding: 24px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            flex: 1
-        }
-
-        .ct-nagpur .pbody p {
-            font-size: var(--small)
-        }
-
-        .ct-nagpur .pbody ul {
-            list-style: none;
-            font-size: var(--small);
-            display: grid;
-            gap: 6px;
-            margin: 6px 0 14px
-        }
-
-        .ct-nagpur .pbody li::before {
-            content: "";
-            display: inline-block;
-            width: 7px;
-            height: 7px;
-            background: var(--orange);
-            border-radius: 50%;
-            margin-right: 10px
-        }
-
-        .ct-nagpur .pbody a {
-            margin-top: auto;
-            color: var(--orange-d);
-            font-weight: 600
-        }
-
-        .ct-nagpur .why .grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 64px;
-            align-items: center
-        }
-
-        .ct-nagpur .feat {
-            display: grid;
-            gap: 22px;
-            margin-top: 30px
-        }
-
-        .ct-nagpur .feat>div {
-            display: grid;
-            grid-template-columns: 44px 1fr;
-            gap: 16px
-        }
-
-        .ct-nagpur .feat .ic {
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
-            background: var(--navy);
-            display: grid;
-            place-items: center
-        }
-
-        .ct-nagpur .feat svg {
-            width: 22px;
-            height: 22px;
-            stroke: var(--orange);
-            fill: none;
-            stroke-width: 2;
-            stroke-linecap: round;
-            stroke-linejoin: round
-        }
-
-        .ct-nagpur .feat p {
-            font-size: var(--small);
-            margin-top: 2px
-        }
-
-        .ct-nagpur .areas {
-            background: var(--navy);
-            border-radius: 24px;
-            padding: 40px;
-            color: #C5D0E2
-        }
-
-        .ct-nagpur .areas h3 {
-            color: #fff;
-            margin-bottom: 6px
-        }
-
-        .ct-nagpur .chips {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 22px
-        }
-
-        .ct-nagpur .chips span {
-            border: 1px solid rgba(255, 255, 255, .2);
-            padding: 7px 14px;
-            border-radius: 999px;
-            font-size: var(--small);
-            color: #fff
-        }
-
-        .ct-nagpur .steps {
-            background: var(--bg)
-        }
-
-        .ct-nagpur .sgrid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 28px;
-            counter-reset: s
-        }
-
-        .ct-nagpur .step {
-            background: var(--card);
-            border: 1px solid var(--line);
-            border-radius: 18px;
-            padding: 32px
-        }
-
-        .ct-nagpur .step::before {
-            counter-increment: s;
-            content: counter(s);
-            display: grid;
-            place-items: center;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: var(--orange);
-            color: #fff;
-            font-family: var(--font-h);
-            font-weight: 700;
-            margin-bottom: 18px
-        }
-
-        .ct-nagpur .step p {
-            font-size: var(--small);
-            margin-top: 8px
-        }
-
-        .ct-nagpur .ugrid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 22px
-        }
-
-        .ct-nagpur .use {
-            border-left: 4px solid var(--orange);
-            background: var(--bg);
-            padding: 24px 26px;
-            border-radius: 0 14px 14px 0
-        }
-
-        .ct-nagpur .use p {
-            font-size: var(--small);
-            margin-top: 6px
-        }
-
-        .ct-nagpur .faq {
-            background: var(--bg)
-        }
-
-        .ct-nagpur details {
-            background: #fff;
-            border: 1px solid var(--line);
-            border-radius: 14px;
-            padding: 20px 24px;
-            margin-bottom: 12px;
-            max-width: 820px
-        }
-
-        .ct-nagpur summary {
-            font-weight: 600;
-            color: var(--ink);
-            cursor: pointer;
-            list-style: none;
-            display: flex;
-            justify-content: space-between;
-            gap: 16px
-        }
-
-        .ct-nagpur summary::after {
-            content: "+";
-            color: var(--orange);
-            font-size: 1.4rem;
-            line-height: 1
-        }
-
-        .ct-nagpur details[open] summary::after {
-            content: "–"
-        }
-
-        .ct-nagpur details p {
-            margin-top: 12px;
-            font-size: var(--small)
-        }
-
-        .ct-nagpur .final {
-            background: var(--navy);
-            color: #C5D0E2
-        }
-
-        .ct-nagpur .final .grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 56px;
-            align-items: center
-        }
-
-        .ct-nagpur .final h2 {
-            color: #fff;
-            margin-bottom: 14px
-        }
-
-        .ct-nagpur .contact {
-            margin-top: 26px;
-            display: grid;
-            gap: 8px;
-            font-size: var(--small)
-        }
-
-        .ct-nagpur .contact b {
-            color: #fff
-        }
-
-        .ct-nagpur form {
-            background: #fff;
-            border-radius: 20px;
-            padding: 32px;
-            display: grid;
-            gap: 14px
-        }
-
-        .ct-nagpur label {
-            font-size: var(--small);
-            font-weight: 600;
-            color: var(--ink);
-            display: grid;
-            gap: 6px
-        }
-
-        .ct-nagpur input,
-        .ct-nagpur select {
-            font: inherit;
-            font-size: 1rem;
-            padding: 12px 14px;
-            border: 1.5px solid var(--line);
-            border-radius: 10px;
-            color: var(--ink);
-            background: #fff
-        }
-
-        @media(max-width:980px) {
-
-            .ct-nagpur .hero .grid,
-            .ct-nagpur .why .grid,
-            .ct-nagpur .final .grid {
-                grid-template-columns: 1fr
-            }
-
-            .ct-nagpur .pgrid {
-                grid-template-columns: repeat(2, 1fr)
-            }
-
-            .ct-nagpur .sgrid,
-            .ct-nagpur .ugrid {
-                grid-template-columns: 1fr
-            }
-
-            .ct-nagpur .scene {
-                margin: 0 auto
-            }
-        }
-
-        @media(max-width:560px) {
-            .ct-nagpur section {
-                padding: 60px 0
-            }
-
-            .ct-nagpur .pgrid {
-                grid-template-columns: 1fr
-            }
-
-            .ct-nagpur .areas,
-            .ct-nagpur form {
-                padding: 26px
-            }
-        }
-
-        @media(prefers-reduced-motion:reduce) {
-            .ct-nagpur * {
-                animation: none !important;
-                transition: none !important
-            }
-        }
-    </style>
-</head>
-
-<body style="margin:0">
-    <div class="ct-nagpur">
-
-        <header class="hero">
-            <div class="wrap grid">
-                <div>
-                    <span class="badge">GPS tracking in Nagpur</span>
-                    <h1>Know where your vehicles, buses and loved ones are, in real time.</h1>
-                    <p class="lead">Credence Tracker supplies, installs and supports GPS trackers across Nagpur, with a
-                        local team that reaches you the same week.</p>
-                    <div class="cta">
-                        <a class="btn btn-primary" href="#quote">Get a free quote</a>
-                        <a class="btn btn-ghost" href="#products">View trackers</a>
-                    </div>
-                    <div class="proof">
-                        <div><b>24/7</b><span>Live tracking</span></div>
-                        <div><b>Local</b><span>Install and service</span></div>
-                        <div><b>5+</b><span>Tracker types</span></div>
-                    </div>
-                </div>
-
-                <div class="scene" aria-hidden="true">
-                    <div class="phone">
-                        <svg viewBox="0 0 270 555" xmlns="http://www.w3.org/2000/svg">
-                            <rect width="270" height="555" fill="#EAF0FA" />
-                            <g stroke="#fff" stroke-width="14" fill="none">
-                                <path d="M-10 120 L280 180" />
-                                <path d="M60 -10 L110 570" />
-                                <path d="M-10 380 L280 330" />
-                                <path d="M200 -10 L170 570" />
-                            </g>
-                            <path d="M40 470 C80 400 100 360 140 300 S210 210 220 150" stroke="#F26B1D" stroke-width="5"
-                                fill="none" stroke-dasharray="2 10" stroke-linecap="round" />
-                            <circle cx="140" cy="300" r="26" fill="rgba(242,107,29,.2)" />
-                            <circle cx="140" cy="300" r="11" fill="#F26B1D" stroke="#fff" stroke-width="4" />
-                            <rect width="270" height="70" fill="#0D1B2E" />
-                            <text x="20" y="32" fill="#fff" font-family="Sora,sans-serif" font-size="15"
-                                font-weight="700">Nagpur Fleet</text>
-                            <text x="20" y="54" fill="#9FB0CB" font-family="Inter,sans-serif" font-size="11">12 vehicles
-                                online</text>
-                            <rect x="16" y="440" width="238" height="96" rx="16" fill="#fff" />
-                            <text x="32" y="472" fill="#14233A" font-family="Sora,sans-serif" font-size="14"
-                                font-weight="700">MH31 AB 4821</text>
-                            <text x="32" y="494" fill="#52627A" font-family="Inter,sans-serif" font-size="11">Wardha
-                                Road, Nagpur</text>
-                            <text x="32" y="518" fill="#1DB954" font-family="Inter,sans-serif" font-size="12"
-                                font-weight="600">Moving · 42 km/h</text>
-                        </svg>
-                    </div>
-                    <div class="live"><i></i>Live location</div>
-                    <div class="device">
-                        <svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg">
-                            <rect x="10" y="20" width="140" height="72" rx="14" fill="#0D1B2E" />
-                            <rect x="22" y="32" width="116" height="48" rx="8" fill="#16294A" />
-                            <circle cx="38" cy="46" r="5" fill="#1DB954" />
-                            <circle cx="54" cy="46" r="5" fill="#F26B1D" />
-                            <rect x="70" y="42" width="52" height="8" rx="4" fill="#2C4472" />
-                            <rect x="38" y="62" width="84" height="6" rx="3" fill="#2C4472" />
-                        </svg>
-                        <small>Vehicle GPS tracker</small>
-                    </div>
-                </div>
-            </div>
-        </header>
-
-        <section class="products" id="products">
-            <div class="wrap">
-                <div class="head">
-                    <span class="badge">Our trackers</span>
-                    <h2>The right tracker for every need in Nagpur</h2>
-                    <p>Choose a device built for your car, truck, school bus, bike or pet. We install and set up the app
-                        for you.</p>
-                </div>
-                <div class="pgrid">
-                    <article class="pcard">
-                        <div class="pimg"><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg">
-                                <rect x="10" y="20" width="140" height="72" rx="14" fill="#0D1B2E" />
-                                <rect x="22" y="32" width="116" height="48" rx="8" fill="#16294A" />
-                                <circle cx="38" cy="46" r="5" fill="#1DB954" />
-                                <circle cx="54" cy="46" r="5" fill="#F26B1D" />
-                                <rect x="70" y="42" width="52" height="8" rx="4" fill="#2C4472" />
-                                <rect x="38" y="62" width="84" height="6" rx="3" fill="#2C4472" />
-                            </svg></div>
-                        <div class="pbody">
-                            <h3>Vehicle tracker</h3>
-                            <p>For cars, trucks and commercial fleets.</p>
-                            <ul>
-                                <li>Live location and route history</li>
-                                <li>Ignition and speed alerts</li>
-                                <li>Geofence alerts</li>
-                            </ul>
-                            <a href="#quote">Get a quote</a>
+                    <div class="pe-floating-badge">
+                        <div class="pe-badge-icon">
+                            <i class="ti ti-shield-check-filled"></i>
                         </div>
-                    </article>
-                    <article class="pcard">
-                        <div class="pimg"><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg">
-                                <rect x="14" y="22" width="132" height="52" rx="10" fill="#F2B21C" />
-                                <rect x="24" y="30" width="30" height="22" rx="3" fill="#CFE3FF" />
-                                <rect x="60" y="30" width="30" height="22" rx="3" fill="#CFE3FF" />
-                                <rect x="96" y="30" width="30" height="22" rx="3" fill="#CFE3FF" />
-                                <rect x="14" y="58" width="132" height="6" fill="#0D1B2E" />
-                                <circle cx="42" cy="78" r="12" fill="#0D1B2E" />
-                                <circle cx="118" cy="78" r="12" fill="#0D1B2E" />
-                                <circle cx="42" cy="78" r="5" fill="#fff" />
-                                <circle cx="118" cy="78" r="5" fill="#fff" />
-                            </svg></div>
-                        <div class="pbody">
-                            <h3>School bus tracker</h3>
-                            <p>Parents see the bus, schools see the route.</p>
-                            <ul>
-                                <li>Parent, school and driver apps</li>
-                                <li>Pickup and drop alerts</li>
-                                <li>Speed and route control</li>
-                            </ul>
-                            <a href="#quote">Get a quote</a>
+                        <div class="pe-badge-content">
+                            <span class="pe-badge-title">Trusted Security</span>
+                            <span class="pe-badge-sub">For modern schools</span>
                         </div>
-                    </article>
-                    <article class="pcard">
-                        <div class="pimg"><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg">
-                                <circle cx="38" cy="76" r="22" fill="none" stroke="#0D1B2E" stroke-width="7" />
-                                <circle cx="122" cy="76" r="22" fill="none" stroke="#0D1B2E" stroke-width="7" />
-                                <path d="M38 76 L68 40 H100 L122 76 M68 40 L86 76 H38 M96 28 H112" stroke="#F26B1D"
-                                    stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-                            </svg></div>
-                        <div class="pbody">
-                            <h3>Bike tracker</h3>
-                            <p>Compact and hidden, built for two-wheelers.</p>
-                            <ul>
-                                <li>Theft and movement alerts</li>
-                                <li>Battery backup</li>
-                                <li>Live app tracking</li>
-                            </ul>
-                            <a href="#quote">Get a quote</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pe-why-content">
+                <div class="tracker-tag">
+                    <img src="https://credencetracker.com/wp-content/uploads/2026/08/image-712.png"
+                        alt="Credence Tracker Logo">
+                    <span>WHY CHOOSE CREDENCE TRACKER</span>
+                </div>
+                <h2 class="heading">Smarter Tracking.<span class="highlight"> Better Visibility.</span> Greater Control.
+                </h2>
+
+                <div class="pe-reasons-list">
+
+                    <div class="pe-reason-item">
+                        <div class="pe-reason-icon">
+                            <i class="ti ti-current-location"></i>
                         </div>
-                    </article>
-                    <article class="pcard">
-                        <div class="pimg"><svg viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
-                                <circle cx="55" cy="58" r="38" fill="#0D1B2E" />
-                                <circle cx="55" cy="58" r="27" fill="#16294A" />
-                                <circle cx="55" cy="58" r="8" fill="#F26B1D" />
-                                <path d="M40 22 Q55 4 70 22" stroke="#0D1B2E" stroke-width="7" fill="none"
-                                    stroke-linecap="round" />
-                            </svg></div>
-                        <div class="pbody">
-                            <h3>Pet and personal tracker</h3>
-                            <p>Small enough for a collar, bag or keys.</p>
-                            <ul>
-                                <li>Safe-zone alerts</li>
-                                <li>Long battery life</li>
-                                <li>SOS button on select models</li>
-                            </ul>
-                            <a href="#quote">Get a quote</a>
+                        <div class="pe-reason-text">
+                            <h4>Real-Time Location Tracking</h4>
+                            <p>Monitor vehicles, assets, and other tracked equipment with GPS-based location updates.
+                            </p>
                         </div>
-                    </article>
-                </div>
-            </div>
-        </section>
+                    </div>
 
-        <section class="why">
-            <div class="wrap grid">
-                <div>
-                    <span class="badge">Why Credence Tracker</span>
-                    <h2>A Nagpur team that stays with you after installation</h2>
-                    <div class="feat">
-                        <div><span class="ic"><svg viewBox="0 0 24 24">
-                                    <path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z" />
-                                    <circle cx="12" cy="9.5" r="2.5" />
-                                </svg></span><span>
-                                <h3>Installation at your location</h3>
-                                <p>Our technicians visit your home, office or depot anywhere in Nagpur.</p>
-                            </span></div>
-                        <div><span class="ic"><svg viewBox="0 0 24 24">
-                                    <rect x="7" y="2" width="10" height="20" rx="2" />
-                                    <path d="M11 18h2" />
-                                </svg></span><span>
-                                <h3>Easy mobile app</h3>
-                                <p>Track on your phone, view history and set alerts in minutes.</p>
-                            </span></div>
-                        <div><span class="ic"><svg viewBox="0 0 24 24">
-                                    <path d="M3 12a9 9 0 0 1 18 0v4a2 2 0 0 1-2 2h-1v-6h3M3 12h3v6H5a2 2 0 0 1-2-2z" />
-                                </svg></span><span>
-                                <h3>Fast local support</h3>
-                                <p>Call or message us when you need help. We respond quickly.</p>
-                            </span></div>
+                    <div class="pe-reason-item">
+                        <div class="pe-reason-icon">
+                            <i class="ti ti-bell-ringing"></i>
+                        </div>
+                        <div class="pe-reason-text">
+                            <h4>Enhanced Safety and Security</h4>
+                            <p>Improve vehicle monitoring with supported alerts for unusual movement, route changes, and
+                                geofence activity.</p>
+                        </div>
                     </div>
-                </div>
-                <div class="areas">
-                    <h3>Areas we cover in Nagpur</h3>
-                    <p>Installation and service across the city and nearby industrial zones.</p>
-                    <div class="chips"><span>Sitabuldi</span><span>Dharampeth</span><span>Sadar</span><span>Manish
-                            Nagar</span><span>Wardha
-                            Road</span><span>Hingna</span><span>MIDC</span><span>Besa</span><span>Kamptee
-                            Road</span><span>Pratap Nagar</span><span>Mihan</span><span>Koradi</span></div>
-                </div>
-            </div>
-        </section>
 
-        <section class="steps">
-            <div class="wrap">
-                <div class="head"><span class="badge">How it works</span>
-                    <h2>Start tracking in three steps</h2>
-                </div>
-                <div class="sgrid">
-                    <div class="step">
-                        <h3>Request a quote</h3>
-                        <p>Tell us what you want to track. We suggest the right device.</p>
+                    <div class="pe-reason-item">
+                        <div class="pe-reason-icon">
+                            <i class="ti ti-layout-dashboard"></i>
+                        </div>
+                        <div class="pe-reason-text">
+                            <h4>Centralized Tracking Dashboard</h4>
+                            <p>Manage multiple vehicles, tracking devices, routes, and location information through one
+                                platform.</p>
+                        </div>
                     </div>
-                    <div class="step">
-                        <h3>We install it</h3>
-                        <p>Our technician fits the tracker and tests the signal on site.</p>
-                    </div>
-                    <div class="step">
-                        <h3>Track on your phone</h3>
-                        <p>Log in to the app and see live location, routes and alerts.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
 
-        <section>
-            <div class="wrap">
-                <div class="head"><span class="badge">Who uses it</span>
-                    <h2>Built for Nagpur businesses and families</h2>
-                </div>
-                <div class="ugrid">
-                    <div class="use">
-                        <h3>Transport and logistics</h3>
-                        <p>Monitor trucks, cut idle time and prove delivery times.</p>
+                    <div class="pe-reason-item">
+                        <div class="pe-reason-icon">
+                            <i class="ti ti-device-mobile"></i>
+                        </div>
+                        <div class="pe-reason-text">
+                            <h4>Easy-to-Use Mobile Application</h4>
+                            <p>Access live tracking information, trip history, and important notifications directly from
+                                your smartphone.</p>
+                        </div>
                     </div>
-                    <div class="use">
-                        <h3>Schools</h3>
-                        <p>Give parents live bus location and keep drivers on route.</p>
-                    </div>
-                    <div class="use">
-                        <h3>Car and bike owners</h3>
-                        <p>Get instant alerts if your vehicle moves without you.</p>
-                    </div>
-                    <div class="use">
-                        <h3>Service fleets</h3>
-                        <p>Dispatch the nearest vehicle and track field staff.</p>
-                    </div>
-                    <div class="use">
-                        <h3>Pet owners</h3>
-                        <p>Know where your pet is and get an alert when it leaves home.</p>
-                    </div>
-                    <div class="use">
-                        <h3>Families</h3>
-                        <p>Keep an eye on elders and children with a personal tracker.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
 
-        <section class="faq">
-            <div class="wrap">
-                <div class="head"><span class="badge">FAQ</span>
-                    <h2>Questions from Nagpur customers</h2>
-                </div>
-                <details>
-                    <summary>Do you install the tracker in Nagpur?</summary>
-                    <p>Yes. Our technicians install the device at your home, office or depot anywhere in the city.</p>
-                </details>
-                <details>
-                    <summary>Can I track from my phone?</summary>
-                    <p>Yes. The mobile app shows live location, route history and alerts.</p>
-                </details>
-                <details>
-                    <summary>Do you offer trackers for school buses?</summary>
-                    <p>Yes. We provide separate apps for parents, schools, drivers and supervisors.</p>
-                </details>
-                <details>
-                    <summary>How do I get support after installation?</summary>
-                    <p>Call or message our team. We help with app setup, device checks and service visits.</p>
-                </details>
-            </div>
-        </section>
-
-        <section class="final" id="quote">
-            <div class="wrap grid">
-                <div>
-                    <h2>Get your free tracker quote in Nagpur</h2>
-                    <p>Share your details and our team will call you back with the best device and installation plan.
-                    </p>
-                    <div class="contact">
-                        <span><b>Phone:</b> +91 00000 00000</span>
-                        <span><b>Email:</b> info@credencetracker.com</span>
-                        <span><b>Service area:</b> Nagpur, Maharashtra</span>
+                    <div class="pe-reason-item">
+                        <div class="pe-reason-icon">
+                            <i class="ti ti-radar"></i>
+                        </div>
+                        <div class="pe-reason-text">
+                            <h4>Smart Geofencing and Alerts</h4>
+                            <p>Set up virtual boundaries and receive notifications when tracked vehicles enter or leave
+                                designated areas.</p>
+                        </div>
                     </div>
+
                 </div>
-                <form onsubmit="return false">
-                    <label>Full name<input type="text" placeholder="Your name"></label>
-                    <label>Phone number<input type="tel" placeholder="+91"></label>
-                    <label>What do you want to track?
-                        <select>
-                            <option>Car or truck</option>
-                            <option>School bus</option>
-                            <option>Bike</option>
-                            <option>Pet or personal</option>
-                        </select>
-                    </label>
-                    <button class="btn btn-primary" type="submit">Request a callback</button>
-                </form>
             </div>
-        </section>
+        </div>
+
+        <div class="pe-why-summary">
+            <div class="pe-summary-icon">
+                <i class="ti ti-bulb"></i>
+            </div>
+            <p>Credence Tracker combines <strong>GPS tracking technology, vehicle monitoring devices, and fleet
+                    management software</strong> to help businesses improve operational efficiency, monitor vehicles,
+                and manage transportation activities with greater confidence.</p>
+        </div>
 
     </div>
-</body>
+</div>
 
-</html>
+<script>
+    (function () {
+        var root = document.getElementById('pe-why-choose-root');
+        if (!root) return;
+
+        var items = root.querySelectorAll('.pe-reason-item');
+
+        if ('IntersectionObserver' in window) {
+            root.classList.add('pe-anim');
+
+            var observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        var index = Array.prototype.indexOf.call(items, entry.target);
+                        setTimeout(function () {
+                            entry.target.classList.add('pe-in');
+                        }, index * 100); // 100ms stagger between items
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.2,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            items.forEach(function (item) { observer.observe(item); });
+        }
+    })();
+</script>
